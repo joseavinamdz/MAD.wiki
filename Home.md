@@ -1,4 +1,4 @@
-# Mobile Application Development with Android
+# Artificial Intelligence
 
 [![CodePath](https://i.imgur.com/XgxWfyF.png)](http://codepath.com)
 
