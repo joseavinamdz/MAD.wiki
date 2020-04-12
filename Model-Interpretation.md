@@ -30,6 +30,15 @@ P(y=1 | x ; w) \cdot e^{-w^{T} x}=1-P(y=1 | x ; w) &amp;
 **This means that the binary logistic regression models the log of Odds as a linear combination of the features of the input.**
 
 ***
+## Linearity 
+
+The most obvious idea is to let <img src="https://tex.s2cms.ru/svg/%5C(%5Coperatorname%7BPr%7D(Y%3D1%20%7C%20%5Cvec%7BX%7D%3D%5Cvec%7Bx%7D)-%5C)" alt="\(\operatorname{Pr}(Y=1 | \vec{X}=\vec{x})-\)" /> for short, <img src="https://tex.s2cms.ru/svg/(p(%5Cvec%7Bx%7D)" alt="(p(\vec{x})" /> be
+a linear function of <img src="https://tex.s2cms.ru/svg/%5Cvec%7Bx%7D" alt="\vec{x}" />. Every increment of a component of  
+<img src="https://tex.s2cms.ru/svg/%5C(%5Cvec%7Bx%7D%5C)" alt="\(\vec{x}\)" /> would add or
+subtract so much to the probability. The conceptual problem here is that
+<img src="https://tex.s2cms.ru/svg/%5C(p%5C)" alt="\(p\)" /> must be between 0 and 1, and linear functions are unbounded.
+
+***
 
 Now, let's take the natural logarithm of both sides:
 
@@ -60,6 +69,11 @@ Thus, the sigmoid function is actually the inverse of the log-odds ratio, which 
 and range switch over. As stated before, our linear regression/weighted sum of the input features is equal to
 the log-odds of a malignant tumor occurring. In classical linear regression, as the value of a weight
 coefficient <img src="https://tex.s2cms.ru/svg/%5C(w_%7Bn%7D%5C)" alt="\(w_{n}\)" /> increases by <img src="https://tex.s2cms.ru/svg/1" alt="1" /> the predicted output increases by <img src="https://tex.s2cms.ru/svg/%5C(x_%7Bn%7D" alt="\(x_{n}" />. In conditional probability modeling, as <img src="https://tex.s2cms.ru/svg/%5C(w_%7Bn%7D%5C)" alt="\(w_{n}\)" /> increases by <img src="https://tex.s2cms.ru/svg/1" alt="1" /> the log-odds ratio of having a malignant tumor increases by <img src="https://tex.s2cms.ru/svg/%5C(%5Cmathrm%7Bx%7D_%7B%5Cmathrm%7Bn%7D%7D" alt="\(\mathrm{x}_{\mathrm{n}}" />. 
+
+**Recall that to minimize the mis-classification rate, we should predict <img src="https://tex.s2cms.ru/svg/(Y%3D1)" alt="(Y=1)" />
+when <img src="https://tex.s2cms.ru/svg/%5C(p%20%5Cgeq%200.5%5C)" alt="\(p \geq 0.5\)" /> and <img src="https://tex.s2cms.ru/svg/%5C(Y%3D0%5C)" alt="\(Y=0\)" /> when <img src="https://tex.s2cms.ru/svg/%5C(p%3C0.5%20.%5C)" alt="\(p&lt;0.5 .\)" /> This means guessing 1 whenever
+<img src="https://tex.s2cms.ru/svg/%5C(b%2B%5Cvec%7Bx%7D%20%5Ccdot%20%5Cvec%7Bw%7D%5C)" alt="\(b+\vec{x} \cdot \vec{w}\)" /> is non-negative, and 0 otherwise. So logistic regression gives us a linear
+classifier, like we saw last time.**
 
 ## Weights Interpretation
 Now, the interpretation of using weights is that each feature will have a different importance. If, based on the data patterns/correlations, it is found that the feature of a patient's height (for example) has no bearing on or correlation with the malignancy of a tumor, then the optimal weight for that feature would be zero. The magnitude of a weight hence indicates the importance of the feature it corresponds to, since it will contribute greatly to the weighted sum and override the other contributions to lead to a logistic output closer to 1 , increasing the log-odds ratio greatly. If an optimal weight for a feature is very large but negative, then we can assume the presence of said feature strongly indicates that the outcome is unlikely because it "pulls" the weighted sum closer to negative infinity and thus the predicted outcome passed through the sigmoid function to zero. An example would be if we were predicting the probability of a rainy day and one of our features was the amount of sunlight-the optimal weight for that would be highly negative.
