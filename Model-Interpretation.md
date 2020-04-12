@@ -26,6 +26,9 @@ P(y=1 | x ; w) \cdot e^{-w^{T} x}=1-P(y=1 | x ; w) &amp;
 " />
 </p>
 
+
+**This means that the binary logistic regression models the log of Odds as a linear combination of the features of the input.**
+
 ***
 
 Now, let's take the natural logarithm of both sides:
