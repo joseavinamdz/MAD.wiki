@@ -2,7 +2,8 @@
 
 [![CodePath](https://i.imgur.com/XgxWfyF.png)](http://codepath.com)
 
-
+Linear regression uses Least Squared Error as loss function that gives a convex loss function and then we can complete the optimization by finding its vertex as global minimum. However for logistic regression the hypothesis
+is changed, **Least Squared Error will result in a non-convex loss function with local minimums by calculating with sigmoid function applied on raw model output**.
 
 ## Sigmoid Function 
 ... Definition
