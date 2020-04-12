@@ -1,1 +1,1 @@
-Welcome to the MAD wiki!
+# Artificial Intelligence
