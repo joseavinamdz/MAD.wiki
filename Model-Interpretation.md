@@ -25,3 +25,28 @@ P(y=1 | x ; w) \cdot e^{-w^{T} x}=1-P(y=1 | x ; w) &amp;
 \frac{P(y=1 | x ; w)}{1-P(y=1 | x ; w)}=e^{w^{T} x}}
 " />
 </p>
+
+***
+
+Now, let's take the natural logarithm of both sides:
+
+<img src="https://tex.s2cms.ru/svg/%0A%5Cln%20%5Cleft(%5Cfrac%7BP(y%3D1%20%7C%20x%20%3B%20w)%7D%7B1-P(y%3D1%20%7C%20x%20%3B%20w)%7D%5Cright)%3D%5Cln%20%5Cleft(e%5E%7Bw%5E%7BT%7D%20x%7D%5Cright)%3Dw%5E%7BT%7D%20x%0A" alt="
+\ln \left(\frac{P(y=1 | x ; w)}{1-P(y=1 | x ; w)}\right)=\ln \left(e^{w^{T} x}\right)=w^{T} x
+" />
+
+Here we show our weighted sum  <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%7B%5Cmathbf%7Bx%7D" alt=\Large{"\mathbf{w}^{\mathrm{T}}{\mathbf{x}}" /> is equal to the log-odds ratio. The sigmoid function is actually derived  from the log-odds ratio. To show this, I will first derive the domain and range for the log-odds ratio.
+
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Barray%7D%7Bl%7D%20%5Cqquad%20%5Cbegin%7Barray%7D%7Bl%7D%5Coperatorname%7BLet%7D%20F(x)%3D%5Cln%20%5Cleft(%5Cfrac%7Bx%7D%7B1-x%7D%5Cright)%2C%20%5Cfrac%7Bx%7D%7B1-x%7D%3E0%20%5Ctherefore%200%3Cx%3C1%20%5C%5C%20D%3D%5C%7Bx%20%7C%20x%20%5Cin%20%5Cmathbb%7BR%7D%2C%200%3Cx%3C1%5C%7D%20%5C%5C%20R%3D%5C%7By%20%7C%20y%20%5Cin%20%5Cmathbb%7BR%7D%5C%7D%5Cend%7Barray%7D%5Cend%7Barray%7D%0A" alt="
+\Large{\begin{array}{l} \qquad \begin{array}{l}\operatorname{Let} F(x)=\ln \left(\frac{x}{1-x}\right), \frac{x}{1-x}&gt;0 \therefore 0&lt;x&lt;1 
+\\ \\ D=\{x | x \in \mathbb{R}, 0&lt;x&lt;1\} 
+\\ \\ R=\{y | y \in \mathbb{R}\}\end{array}\end{array}}
+" />
+
+Hence: 
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Barray%7D%7Bll%7D%20x%3D%5Cln%20%5Cleft(%5Cfrac%7By%7D%7B1-y%7D%5Cright)%20%26%20%5Ctext%20%7BReplace%20'y'%20with%20%20'x'%20to%20start%20inverse%20calculation%20%7D%20%5C%5C%20%5C%5C%20%0Ae%5E%7Bx%7D%3D%5Cfrac%7By%7D%7B1-y%7D%20%3B%20e%5E%7Bx%7D(1-y)%3Dy%20%3B%20e%5E%7Bx%7D-e%5E%7Bx%7D%20y%3Dy%20%3B%20e%5E%7Bx%7D%3Dy%2Be%5E%7Bx%7D%20y%20%3B%20e%5E%7Bx%7D%3Dy%5Cleft(1%2Be%5E%7Bx%7D%5Cright)%20%26%20%5Ctext%20%7B%20Make%20y%20the%20subject%20to%20%7D%20%5C%5C%20%5C%5C%20y%3D%5Cfrac%7Be%5E%7Bx%7D%7D%7B1%2Be%5E%7Bx%7D%7D%3D%5Cfrac%7Be%5E%7Bx%7D%7D%7B1%2Be%5E%7Bx%7D%7D%20%5Ccdot%20%5Cfrac%7Be%5E%7B-x%7D%7D%7Be%5E%7B-x%7D%7D%3D%5Cfrac%7B1%7D%7Be%5E%7B-x%7D%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%7D%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%20%26%20%5Ctext%20%7B%20Multiply%20the%20fraction%20by%20%24%5Cfrac%7Be%5E%7B-x%7D%7D%7Be%5E%7B-x%7D%7D%24%20(which%20equals%20one)%7D%20%5C%5C%20%5C%5C%20%0AF%5E%7B-1%7D(x)%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%20%5C%5C%20%5C%5C%0AD%3D%5C%7Bx%20%7C%20x%20%5Cin%20%5Cmathbb%7BR%7D%5C%7D%20%26%20%5Ctext%20%7B%20Domain%20and%20range%20switch%20around%20from%20log-odds%20to%20sigmoid%20%7D%20%5C%5C%20%5C%5C%20%0AR%3D%5C%7By%20%7C%20y%20%5Cin%20%5Cmathbb%7BR%7D%2C%200%3Cy%3C1%5C%7D%5Cend%7Barray%7D%0A" alt="\Large{
+\begin{array}{ll} x=\ln \left(\frac{y}{1-y}\right) &amp; \text {Replace 'y' with  'x' to start inverse calculation } \\ \\ 
+e^{x}=\frac{y}{1-y} ; e^{x}(1-y)=y ; e^{x}-e^{x} y=y ; e^{x}=y+e^{x} y ; e^{x}=y\left(1+e^{x}\right) &amp; \text { Make 'y' the subject to find the inverse} \\ \\ y=\frac{e^{x}}{1+e^{x}}=\frac{e^{x}}{1+e^{x}} \cdot \frac{e^{-x}}{e^{-x}}=\frac{1}{e^{-x}\left(1+e^{-x}\right)}=\frac{1}{1+e^{-x}} &amp; \text { Multiply the fraction by $\frac{e^{-x}}{e^{-x}}$ (which equals one)} \\ \\ 
+F^{-1}(x)=\frac{1}{1+e^{-x}} \\ \\
+D=\{x | x \in \mathbb{R}\} &amp; \text { Domain and range switch around from log-odds to sigmoid } \\ \\ 
+R=\{y | y \in \mathbb{R}, 0&lt;y&lt;1\}\end{array}}
+" />
