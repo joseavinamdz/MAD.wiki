@@ -160,4 +160,4 @@ Now, if we take a look at the first equation of this article (1), then we can re
 
 ***
 
-* [[Model Interpretation]] (Model Interpretation)
+* [[Model Interpretation]] 
