@@ -1,10 +1,10 @@
-# Machine Learning
+# _Logistic Regression_
 
 [![CodePath](https://i.imgur.com/XgxWfyF.png)](http://codepath.com)
 
-## _Logistic Regression_
 
-### Sigmoid Function 
+
+## Sigmoid Function 
 ... Definition
 
 |![](https://github.com/joseavinamdz/MAD/blob/master/sigmoid_function.png)|
@@ -12,7 +12,7 @@
 | *Space* |
 ***
 
-#### Lower and Upper limits
+### Lower and Upper limits
 If we use the limits:
 
 <img src="https://tex.s2cms.ru/svg/%0A%5Clarge%7B%0A%5Cbegin%7Barray%7D%7Bl%7D%5Clim%20_%7Bx%20%5Crightarrow%20%5Cinfty%7D%20%5Cmathrm%7Be%7D%5E%7B-x%7D%20%5Crightarrow%200%20%5C%5C%20%5C%5C%20%5Clim%20_%7Bx%20%5Crightarrow-%5Cinfty%7D%20%5Cmathrm%7Be%7D%5E%7B-x%7D%20%5Crightarrow%20%5Cinfty%5Cend%7Barray%7D%7D%0A" alt="
@@ -30,7 +30,7 @@ this leads to:
 
 ***
 
-#### Derivation of Sigmoid Function
+### Derivation of Sigmoid Function
 
 <img src="https://tex.s2cms.ru/svg/%5CLarge%7B%0A%5Cbegin%7Barray%7D%7Bl%7D%0A%5Csigma(x)%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%0A%5Cend%7Barray%7D%7D%0A" alt="\Large{
 \begin{array}{l}
