@@ -157,3 +157,7 @@ Now, if we take a look at the first equation of this article (1), then we can re
 <img src="https://tex.s2cms.ru/svg/%0A%3D%5Cfrac%7B1%7D%7B%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B.%7D%7D%20%5Ccdot%5Cleft(1-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%5Cright)%3D%5Csigma(x)%20%5Ccdot(1-%5Csigma(x))%0A" alt="
 =\frac{1}{\left(1+e^{-x}\right)^{.}} \cdot\left(1-\frac{1}{1+e^{-x}}\right)=\sigma(x) \cdot(1-\sigma(x))
 " />
+
+***
+
+* [[Model Interpretation]] (Model Interpretation)
