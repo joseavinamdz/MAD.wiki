@@ -1,14 +1,15 @@
-# Artificial Intelligence
+# Machine Learning
 
 [![CodePath](https://i.imgur.com/XgxWfyF.png)](http://codepath.com)
 
 ## _Logistic Regression_
 
-Upmath extremely simplifies this task by using Markdown and LaTeX. It converts the Markdown syntax extended with LaTeX equations support into HTML code you can publish anywhere on the web.
-
-![Paper written in LaTeX](sigmoid_function.jpg)
 ### Sigmoid Function 
 ... Definition
+
+|![](https://github.com/joseavinamdz/MAD/blob/master/sigmoid_function.png)|
+|:--:| 
+| *Space* |
 ***
 
 #### Lower and Upper limits
