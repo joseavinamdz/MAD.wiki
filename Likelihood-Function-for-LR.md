@@ -89,12 +89,30 @@ is the use of the summation, but we can quickly eliminate this using differentia
 (Represent closed form summation as the addition of a collection of 
 <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bn%7D" alt="\mathbf{n}" /> terms) 
 
+
 <img src="https://tex.s2cms.ru/svg/%3D%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft%5By_%7B1%7D%20%5Cln%20%5Cleft(P(y%3D1%20%7C%20x%20%3B%20w)_%7B1%7D%5Cright)%2B%5Cleft(1-y_%7B1%7D%5Cright)%20%5Cln%20%5Cleft(1-P%5Cleft(y%3D1%20%7C%20x%20%3B%20w_%7B1%7D%5Cright)%2B%5Cldots%2By_%7Bm%7D%20%5Cln%20%5Cleft(P(y%3D1%20%7C%20x%20%3B%20w)_%7Bm%7D%5Cright)%2B%5Cleft(1-y_%7Bm%7D%5Cright)%20%5Cln%20%5Cleft(1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bm%7D%5Cright)%5Cright%5D%5Cright." alt="=\frac{\partial}{\partial w}\left[y_{1} \ln \left(P(y=1 | x ; w)_{1}\right)+\left(1-y_{1}\right) \ln \left(1-P\left(y=1 | x ; w_{1}\right)+\ldots+y_{m} \ln \left(P(y=1 | x ; w)_{m}\right)+\left(1-y_{m}\right) \ln \left(1-P(y=1 | x ; w)_{m}\right)\right]\right." />
 
 (Apply rule: derivative of a sum of functions of $w$ is equal to the sum of the derivatives of each function. We can group it such that each derivative is of the sum of our two separate In terms.) 
+
 
 <img src="https://tex.s2cms.ru/svg/%3D%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft%5By_%7B1%7D%20%5Cln%20%5Cleft(P(y%3D1%20%7C%20x%20%3B%20w)_%7B1%7D%5Cright)%2B%5Cleft(1-y_%7B1%7D%20%5Cln%20%5Cleft(1-P(y%3D1%20%7C%20x%20%3B%20w)_%7B1%7D%5Cright)%5Cright%5D%2B%5Cldots%2B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft%5By_%7Bm%7D%20%5Cln%20%5Cleft(P(y%3D1%20%7C%20x%20%3B%20w)_%7Bm%7D%5Cright)%2B%5Cleft(1-y_%7Bm%7D%5Cright)%20%5Cln%20%5Cleft(1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bm%7D%5Cright)%5Cright%5D%5Cright." alt="=\frac{\partial}{\partial w}\left[y_{1} \ln \left(P(y=1 | x ; w)_{1}\right)+\left(1-y_{1} \ln \left(1-P(y=1 | x ; w)_{1}\right)\right]+\ldots+\frac{\partial}{\partial w}\left[y_{m} \ln \left(P(y=1 | x ; w)_{m}\right)+\left(1-y_{m}\right) \ln \left(1-P(y=1 | x ; w)_{m}\right)\right]\right." />
 
 (Express <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" /> as our prediction function, and recall nth feature vector in <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BX%7D" alt="\mathbf{X}" /> is denoted <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BX%7D_%7B%5Cmathbf%7Bn%7D%7D" alt="\mathbf{X}_{\mathbf{n}}" />)
 
+
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20y_%7Bi%7D%20%5Cln%20%5Cleft(%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7B%5Cprime%7D%20X_%7Bi%7D%7D%7D%5Cright)%2B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cln%20%5Cleft(1-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7B%5Cprime%7D%20x_%7Bi%7D%7D%7D%5Cright)%5Cright%5D" alt="=\sum_{i=1}^{m}\left[\frac{\partial}{\partial w} y_{i} \ln \left(\frac{1}{1+e^{-w^{\prime} X_{i}}}\right)+\frac{\partial}{\partial w}\left(1-y_{i}\right) \ln \left(1-\frac{1}{1+e^{-w^{\prime} x_{i}}}\right)\right]" />
+
+## Derivative of the probabilistic sigmoid
+Before we move to ahead, lets precompute the derivate of the probabilistic sigmoid:
+
+<img src="https://tex.s2cms.ru/svg/%5Cfrac%7Bd%7D%7Bd%20x%7D%20P(x)%3D%5Cfrac%7Bd%7D%7Bd%20x%7D%5Cleft(%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%5Cright)%3D%5Cfrac%7Bd%7D%7Bd%20x%7D%5Cleft(%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B-1%7D%5Cright)%3D-%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B-2%7D%20%5Ccdot%20e%5E%7B-x%7D%20%5Ccdot-1" alt="\frac{d}{d x} P(x)=\frac{d}{d x}\left(\frac{1}{1+e^{-x}}\right)=\frac{d}{d x}\left(\left(1+e^{-x}\right)^{-1}\right)=-\left(1+e^{-x}\right)^{-2} \cdot e^{-x} \cdot-1" /> 
+
+Rewrite function <img src="https://tex.s2cms.ru/svg/1%20%2F%20x%24%20as%20%24x%5E%7B-1%7D" alt="1 / x$ as $x^{-1}" />, apply power
+
+<img src="https://tex.s2cms.ru/svg/%3D%5Cfrac%7Be%5E%7B-x%7D%7D%7B%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B2%7D%7D%3D%5Cfrac%7B1%2Be%5E%7B-x%7D-1%7D%7B%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B2%7D%7D%3D%5Cfrac%7B1%2Be%5E%7B-x%7D%7D%7B%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B2%7D%7D-%5Cfrac%7B1%7D%7B%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B2%7D%7D%20%5Cquad" alt="=\frac{e^{-x}}{\left(1+e^{-x}\right)^{2}}=\frac{1+e^{-x}-1}{\left(1+e^{-x}\right)^{2}}=\frac{1+e^{-x}}{\left(1+e^{-x}\right)^{2}}-\frac{1}{\left(1+e^{-x}\right)^{2}} \quad" /> 
+
+Represent our derivative as a fraction, separate into:
+
+<img src="https://tex.s2cms.ru/svg/%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%5Cleft%5B1-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%5Cright%5D%3DP(x)%5B1-P(x)%5D%20%5Cquad" alt="=\frac{1}{1+e^{-x}}\left[1-\frac{1}{1+e^{-x}}\right]=P(x)[1-P(x)] \quad" />
+
+Recognize that  <img src="https://tex.s2cms.ru/svg/P(x)" alt="P(x)" /> can be taken out as a factor, where the inner product comes out as <img src="https://tex.s2cms.ru/svg/(1-P(x))%5Cend%7Barray%7D" alt="(1-P(x))\end{array})" />
