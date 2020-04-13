@@ -1,7 +1,43 @@
 # _Logistic Regression_
 
+<!--
 [![CodePath](https://i.imgur.com/XgxWfyF.png)](http://codepath.com)
+-->
 
+**Data:** Inputs are continuous vectors of length <img src="https://tex.s2cms.ru/svg/%5C(%5Cmathrm%7BK%7D%5C)" alt="\(\mathrm{K}\)" />. Outputs are
+discrete.
+
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0A%5Cmathcal%7BD%7D%3D%5Cleft%5C%7B%5Cmathrm%7Bx%7D%5E%7B(i)%7D%2C%20y%5E%7B(i)%7D%5Cright%5C%7D_%7Bi%3D1%7D%5E%7BN%7D%20%5Ctext%20%7B%20where%20%7D%20%5Cmathrm%7Bx%7D%20%5Cin%20%5Cmathbb%7BR%7D%5E%7BK%7D%20%5Ctext%20%7B%20and%20%7D%20y%20%5Cin%5C%7B0%2C1%5C%7D%0A" alt="
+\mathcal{D}=\left\{\mathrm{x}^{(i)}, y^{(i)}\right\}_{i=1}^{N} \text { where } \mathrm{x} \in \mathbb{R}^{K} \text { and } y \in\{0,1\}
+" />
+</p>
+
+**Model**: Logistic function applied to dot product of
+parameters with input vector.
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0Ap_%7B%5Cboldsymbol%7B%5Ctheta%7D%7D(y%3D1%20%7C%20%5Cmathbf%7Bx%7D)%3D%5Cfrac%7B1%7D%7B1%2B%5Cexp%20%5Cleft(-%5Cboldsymbol%7B%5Ctheta%7D%5E%7BT%7D%20%5Cmathbf%7Bx%7D%5Cright)%7D%0A" alt="
+p_{\boldsymbol{\theta}}(y=1 | \mathbf{x})=\frac{1}{1+\exp \left(-\boldsymbol{\theta}^{T} \mathbf{x}\right)}
+" />
+</p>
+
+**Learning**: finds the parameters that minimize some
+objective function. 
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/(%5Cboldsymbol%7B%5Ctheta%7D%5E%7B*%7D%3D%5Cunderset%7B%5Cboldsymbol%7B%5Ctheta%7D%7D%7B%5Coperatorname%7Bargmin%7D%7D%20J(%5Cboldsymbol%7B%5Ctheta%7D))" alt="(\boldsymbol{\theta}^{*}=\underset{\boldsymbol{\theta}}{\operatorname{argmin}} J(\boldsymbol{\theta}))" />
+</p>
+
+**Prediction**: Output is the most probable class.
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0A%5Chat%7By%7D%3D%5Cunderset%7By%20%5Cin%5C%7B0%2C1%5C%7D%7D%7B%5Coperatorname%7Bargmax%7D%7D%20%5C%20p_%7B%5Cboldsymbol%7B%5Ctheta%7D%7D(y%20%7C%20%5Cmathbf%7Bx%7D)%0A" alt="
+\hat{y}=\underset{y \in\{0,1\}}{\operatorname{argmax}} \ p_{\boldsymbol{\theta}}(y | \mathbf{x})
+" />
+</p>
+
+***
 Linear regression uses Least Squared Error as loss function that gives a convex loss function and then we can complete the optimization by finding its vertex as global minimum. However for logistic regression the hypothesis
 is changed, **Least Squared Error will result in a non-convex loss function with local minimums by calculating with sigmoid function applied on raw model output**.
 
