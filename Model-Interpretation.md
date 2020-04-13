@@ -1,8 +1,17 @@
 # Model Interpretation
 
 ***
+## The Algorithm
 
-Now, let's discuss the intuition behind the model formulated in the previous section. First, we will undergo
+The point of this algorithm and investigation is to determine the optimal weights and thus, by analyzing
+existing datasets, extract patterns to tell us the degrees to which different features are important and not
+important to formulate a prediction from data. As humans, we cannot by hand determine the relationships
+between the feature data and the outcomes, but we can measure them and have a computer do it. This is the
+nature of the field of machine learning and artificial intelligence.
+***
+
+## The intuition behind the Model
+Let's discuss the intuition behind the model formulated in the previous section. First, we will undergo
 some algebraic manipulation to arrive at an important step that can be interpreted qualitatively (and not just
 quantitively), where <img src="https://tex.s2cms.ru/svg/%5CLarge%7B%5C(%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D%5C)%7D" alt="\Large{\(\mathbf{w}^{\mathrm{T}} \mathbf{x}\)}" /> can be isolated:
 
@@ -77,3 +86,4 @@ classifier, like we saw last time.**
 
 ## Weights Interpretation
 Now, the interpretation of using weights is that each feature will have a different importance. If, based on the data patterns/correlations, it is found that the feature of a patient's height (for example) has no bearing on or correlation with the malignancy of a tumor, then the optimal weight for that feature would be zero. The magnitude of a weight hence indicates the importance of the feature it corresponds to, since it will contribute greatly to the weighted sum and override the other contributions to lead to a logistic output closer to 1 , increasing the log-odds ratio greatly. If an optimal weight for a feature is very large but negative, then we can assume the presence of said feature strongly indicates that the outcome is unlikely because it "pulls" the weighted sum closer to negative infinity and thus the predicted outcome passed through the sigmoid function to zero. An example would be if we were predicting the probability of a rainy day and one of our features was the amount of sunlight-the optimal weight for that would be highly negative.
+
