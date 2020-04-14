@@ -173,7 +173,6 @@ have one turning point (the global maximum) and no other local extremas that we 
 <img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Barray%7D%7Bl%7D%0A%5Cfrac%7B%5Cpartial%20%5Cell(w)%7D%7B%5Cpartial%20w%7D%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft(y_%7Bi%7D-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7Br%7D%20X_%7Bi%7D%7D%7D%5Cright)%20X_%7Bi%7D%5E%7BT%7D%3D0%20%5C%5C%0Aw%3D%3F%0A%5Cend%7Barray%7D%0A" alt="
 \frac{\partial \ell(w)}{\partial w}=\sum_{i=1}^{m}\left(y_{i}-\frac{1}{1+e^{-w^{r} X_{i}}}\right) X_{i}^{T}=0 \\
 " />
-w=?
 </p>
 
 Unfortunately, we hit another roadblock; this function is a transcendental equation and there does not seem to
