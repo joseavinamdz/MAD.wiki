@@ -151,6 +151,6 @@ Expand inner products/factors, cancel out <img src="https://tex.s2cms.ru/svg/-y_
 
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft(y_%7Bi%7D-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5Cright)%20X_%7Bi%7D%5E%7BT%7D" alt="=\sum_{i=1}^{m}\left(y_{i}-P(y=1 | x ; w)_{i}\right) X_{i}^{T}" />
 
-Sub back in the actual prediction function for $\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})$ to get final representation
+Sub back in the actual prediction function for <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" /> to get final representation
 
 <img src="https://tex.s2cms.ru/svg/%5Cfrac%7B%5Cpartial%20%5Cell(w)%7D%7B%5Cpartial%20w%7D%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft(y_%7Bi%7D-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7BT%7D%20X_%7Bi%7D%7D%7D%5Cright)%20X_%7Bi%7D%5E%7BT%7D" alt="\frac{\partial \ell(w)}{\partial w}=\sum_{i=1}^{m}\left(y_{i}-\frac{1}{1+e^{-w^{T} X_{i}}}\right) X_{i}^{T}" />
