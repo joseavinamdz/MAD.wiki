@@ -1,8 +1,31 @@
 # _Logistic Regression_
 
+
+The logistic regression model is widely used in biomedical settings to model the probability of an event as a function of one or more predictors. For a single predictor X model stipulates that the log odds of “success” is:
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0A%5Clog%20%5Cleft(%5Cfrac%7Bp%7D%7B1-p%7D%5Cright)%3D%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%0A" alt="
+\log \left(\frac{p}{1-p}\right)=\beta_{0}+\beta_{1} X
+" />
+</p>
+
+or, equivalently, as
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0Ap%3D%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%0A" alt="
+p=\frac{\exp \left(\beta_{0}+\beta_{1} X\right)}{1+\exp \left(\beta_{0}+\beta_{1} X\right)}
+" />
+</p>
+
+where <img src="https://tex.s2cms.ru/svg/p" alt="p" /> is the event probability. Depending on the sign of <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D" alt="\beta_{1}" />, <img src="https://tex.s2cms.ru/svg/p" alt="p" /> either increases or decreases with <img src="https://tex.s2cms.ru/svg/X" alt="X" /> and follows a “sigmoidal” trend. If <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D%20%3D%201" alt="\beta_{1} = 1" /> then <img src="https://tex.s2cms.ru/svg/p" alt="p" /> does not depend on <img src="https://tex.s2cms.ru/svg/X" alt="X" />.
+
+
+
 <!--
 [![CodePath](https://i.imgur.com/XgxWfyF.png)](http://codepath.com)
 -->
+
+## LR
 
 **Data:** Inputs are continuous vectors of length <img src="https://tex.s2cms.ru/svg/%5C(%5Cmathrm%7BK%7D%5C)" alt="\(\mathrm{K}\)" />. Outputs are
 discrete.
