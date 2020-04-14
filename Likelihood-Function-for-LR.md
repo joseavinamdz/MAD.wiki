@@ -176,3 +176,15 @@ w=?
 \end{array}
 " />
 
+Unfortunately, we hit another roadblock; this function is a transcendental equation and there does not seem to
+be a way to solve for <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D" alt="\mathbf{w}" /> in closed form. In fact, there is no known solution for this equation except in
+extremely trivial cases ie. when input features are categorical instead of real (eg. 0 and 1 ) and there are only
+two observations/data points. Said cases are so rare in real world datasets that we will not explore further.
+
+So now, instead of solving this equation directly we will perform an iterative optimization (where we "move"
+towards the maximized value over time). One such example is gradient ascent, where we set w to some
+initial guess (usually just a vector of 0 s is fine) and then slowly perturb/update it to a more optimal state,
+until we "converge" and are at an (almost) completely optimal state where the gradient tends to 0. We denote
+this optimal state of <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D" alt="\mathbf{w}" /> as <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B*%7D%20." alt="\mathbf{w}^{*} ." /> Each weight can either be increased or decreased - and only one of these
+operations will decrease the gradient and make it closer to 0. Hence we want to, over time, progress w to
+become closer to the global maximum. 
