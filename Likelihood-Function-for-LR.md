@@ -123,12 +123,13 @@ calculus rule is employed:
 
 <img src="https://tex.s2cms.ru/svg/%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20y_%7Bi%7D%20%5Cln%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%2B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cln%20%5Cleft(1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5Cright)%5Cright%5D" alt="\sum_{i=1}^{m}\left[\frac{\partial}{\partial w} y_{i} \ln P(y=1 | x ; w)_{i}+\frac{\partial}{\partial w}\left(1-y_{i}\right) \ln \left(1-P(y=1 | x ; w)_{i}\right)\right]" />
 
-Take out constant terms, apply derivative rule of $\ln (x)=x^{-1},$ apply chain rule
+Take out constant terms, apply derivative rule of <img src="https://tex.s2cms.ru/svg/%5Cln%20(x)%3Dx%5E%7B-1%7D%2C" alt="\ln (x)=x^{-1}," /> apply chain rule
 
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5By_%7Bi%7D%20%5Cfrac%7B1%7D%7BP(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%2B%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cfrac%7B1%7D%7B1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft(1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5Cright)%5Cright%5D" alt="=\sum_{i=1}^{m}\left[y_{i} \frac{1}{P(y=1 | x ; w)_{i}} \frac{\partial}{\partial w} P(y=1 | x ; w)_{i}+\left(1-y_{i}\right) \frac{1}{1-P(y=1 | x ; w)_{i}} \frac{\partial}{\partial w}\left(1-P(y=1 | x ; w)_{i}\right)\right]" />
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5By_%7Bi%7D%20%5Cfrac%7B1%7D%7BP(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D-%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cfrac%7B1%7D%7B1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D%20%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5Cright%5D" alt="=\sum_{i=1}^{m}\left[y_{i} \frac{1}{P(y=1 | x ; w)_{i}} \frac{\partial}{\partial w} P(y=1 | x ; w)_{i}-\left(1-y_{i}\right) \frac{1}{1-P(y=1 | x ; w)_{i}} \frac{\partial}{\partial w} P(y=1 | x ; w)_{i}\right]" />
 
-Take out the partial derivative of $\mathrm{P}(\mathrm{y}=1 | \mathrm{x} ; \mathrm{w})$ out as a factor
+Take out the partial derivative of <img src="https://tex.s2cms.ru/svg/%5Cmathrm%7BP%7D(%5Cmathrm%7By%7D%3D1%20%7C%20%5Cmathrm%7Bx%7D%20%3B%20%5Cmathrm%7Bw%7D)" alt="\mathrm{P}(\mathrm{y}=1 | \mathrm{x} ; \mathrm{w})" /> out as a factor
+Definition from [Wikipedia](https://en.wikipedia.org/wiki/Markdown):
 
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5Cleft(y_%7Bi%7D%20%5Cfrac%7B1%7D%7BP(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D-%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cfrac%7B1%7D%7B1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D%5Cright)%5Cright%5D" alt="=\sum_{i=1}^{m}\left[\frac{\partial}{\partial w} P(y=1 | x ; w)_{i}\left(y_{i} \frac{1}{P(y=1 | x ; w)_{i}}-\left(1-y_{i}\right) \frac{1}{1-P(y=1 | x ; w)_{i}}\right)\right]" />
 
