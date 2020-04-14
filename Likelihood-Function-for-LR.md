@@ -6,6 +6,12 @@ Because logistic regression predicts probabilities, rather than just classes, we
 <img src="https://tex.s2cms.ru/svg/%5C(L(%5Cvec%7Bw%7D%2C%20b)%3D%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%20p%5Cleft(%5Cvec%7Bx%7D_%7Bi%7D%5Cright)%5E%7By_%7Bi%7D%7D%5Cleft(1-p%5Cleft(%5Cvec%7Bx%7D_%7Bi%7D%5Cright)%5E%7B1-y_%7Bi%7D%7D%5Cright)" alt="\(L(\vec{w}, b)=\prod_{i=1}^{n} p\left(\vec{x}_{i}\right)^{y_{i}}\left(1-p\left(\vec{x}_{i}\right)^{1-y_{i}}\right)" />
 </p>
 
+The simplified expression for the derivative of our log-likelihood function <img src="https://tex.s2cms.ru/svg/%5Cell(%5Cmathbf%7Bw%7D)" alt="\ell(\mathbf{w})" /> is presented in the final step.
+With this first order derivative in hand, we are now equipped to perform numerical maximization to find the
+most optimal values for w.
+
+
+
 Bernoulli distribution:
 
 <p align=center>
@@ -155,3 +161,18 @@ Expand inner products/factors, cancel out <img src="https://tex.s2cms.ru/svg/-y_
 Sub back in the actual prediction function for <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" /> to get final representation
 
 <img src="https://tex.s2cms.ru/svg/%5Cfrac%7B%5Cpartial%20%5Cell(w)%7D%7B%5Cpartial%20w%7D%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft(y_%7Bi%7D-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7BT%7D%20X_%7Bi%7D%7D%7D%5Cright)%20X_%7Bi%7D%5E%7BT%7D" alt="\frac{\partial \ell(w)}{\partial w}=\sum_{i=1}^{m}\left(y_{i}-\frac{1}{1+e^{-w^{T} X_{i}}}\right) X_{i}^{T}" />
+
+
+## Optimization: Maximization
+
+Now we set our derivative to 0 to find a maximum point and hence solve for optimum w. A convenient
+property of the derivative of the log-likelihood function <img src="https://tex.s2cms.ru/svg/%5Cell(%5Cmathbf%7Bw%7D)" alt="\ell(\mathbf{w})" /> is that it is always convex, and hence will only
+have one turning point (the global maximum) and no other local extremas that we need to evaluate.
+
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Barray%7D%7Bl%7D%0A%5Cfrac%7B%5Cpartial%20%5Cell(w)%7D%7B%5Cpartial%20w%7D%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft(y_%7Bi%7D-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7Br%7D%20X_%7Bi%7D%7D%7D%5Cright)%20X_%7Bi%7D%5E%7BT%7D%3D0%20%5C%5C%0Aw%3D%3F%0A%5Cend%7Barray%7D%0A" alt="
+\begin{array}{l}
+\frac{\partial \ell(w)}{\partial w}=\sum_{i=1}^{m}\left(y_{i}-\frac{1}{1+e^{-w^{r} X_{i}}}\right) X_{i}^{T}=0 \\
+w=?
+\end{array}
+" />
+
