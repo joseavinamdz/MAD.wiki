@@ -224,4 +224,8 @@ This method involves the first two terms of the Taylor Series:
 \end{aligned}
 " /> 
 
+We need to compute this for **t** iterations:
 
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%5E%7Bt%2B1%7D%3D%5Cbeta%5E%7Bt%7D-%5Cfrac%7B%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)%7D%7B%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)%7D%0A" alt="
+\beta^{t+1}=\beta^{t}-\frac{\nabla_{\beta} l\left(\beta^{t}\right)}{\nabla_{\beta \beta} l\left(\beta^{t}\right)}
+" />
