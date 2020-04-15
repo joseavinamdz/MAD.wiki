@@ -1,4 +1,4 @@
-# Newton Rapshon
+# Newton Raphson
 
 This method involves the first two terms of the Taylor Series:
 
@@ -17,7 +17,7 @@ We need to compute this for **t** iterations, then <img src="https://tex.s2cms.r
 \beta^{t+1}=\beta^{t}-\frac{\nabla_{\beta} l\left(\beta^{t}\right)}{\nabla_{\beta \beta} l\left(\beta^{t}\right)}
 " />
 
-The Newton Rapshon equation involves computing the gradient with respect to <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" />, therefore let's compute both: <img src="https://tex.s2cms.ru/svg/%0A%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="
+The Newton Raphson equation involves computing the gradient with respect to <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" />, therefore let's compute both: <img src="https://tex.s2cms.ru/svg/%0A%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="
 \nabla_{\beta} l\left(\beta^{t}\right)" /> and <img src="https://tex.s2cms.ru/svg/%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="\nabla_{\beta \beta} l\left(\beta^{t}\right)" />.
 
 ## Computing the Gradient Vector <img src="https://tex.s2cms.ru/svg/%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="\nabla_{\beta} l\left(\beta^{t}\right)" />
@@ -64,6 +64,14 @@ and then, replace back <img src="https://tex.s2cms.ru/svg/p(x)" alt="p(x)" />:
 &amp; &amp;  \ \ \ \ \ \ \ \ \ \ \ \ \nabla_{\beta \beta} l &amp;=-X^{T} W X
 \end{aligned}
 " />
+
+## Back to the Newton Raphson equation
+Now, we have to plugin this two terms into the Newton Raphson equation for getting it's final form:
+
+<img src="https://tex.s2cms.ru/svg/%5Cbegin%7Barray%7D%7Bl%7D%0A%5Cbeta%5E%7Bt%2B1%7D%3D%5Cbeta%5E%7Bt%7D-%5Cfrac%7B%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)%7D%7B%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)%7D%20%5C%5C%20%5C%5C%0A%5Cbeta%5E%7B(t%2B1)%7D%3D%5Cbeta%5E%7B(t)%7D%2B%5Cleft(X%5E%7BT%7D%20W%5E%7B(t)%7D%20X%5Cright)%5E%7B-1%7D%20X%5Cleft(Y-%5Chat%7BY%7D%5E%7B(t)%7D%5Cright)%0A%5Cend%7Barray%7D" alt="\begin{array}{l}
+\beta^{t+1}=\beta^{t}-\frac{\nabla_{\beta} l\left(\beta^{t}\right)}{\nabla_{\beta \beta} l\left(\beta^{t}\right)} \\ \\
+\beta^{(t+1)}=\beta^{(t)}+\left(X^{T} W^{(t)} X\right)^{-1} X\left(Y-\hat{Y}^{(t)}\right)
+\end{array}" />
 
 
 
