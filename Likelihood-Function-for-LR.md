@@ -108,7 +108,8 @@ is the use of the summation, but we can quickly eliminate this using differentia
 
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20y_%7Bi%7D%20%5Cln%20%5Cleft(%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7B%5Cprime%7D%20X_%7Bi%7D%7D%7D%5Cright)%2B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cln%20%5Cleft(1-%5Cfrac%7B1%7D%7B1%2Be%5E%7B-w%5E%7B%5Cprime%7D%20x_%7Bi%7D%7D%7D%5Cright)%5Cright%5D" alt="=\sum_{i=1}^{m}\left[\frac{\partial}{\partial w} y_{i} \ln \left(\frac{1}{1+e^{-w^{\prime} X_{i}}}\right)+\frac{\partial}{\partial w}\left(1-y_{i}\right) \ln \left(1-\frac{1}{1+e^{-w^{\prime} x_{i}}}\right)\right]" />
 
-## Derivative of the probabilistic sigmoid
+
+## Derivative of the probabilistic sigmoid (Choice 1)
 Before we move to ahead, lets precompute the derivate of the probabilistic sigmoid:
 
 <img src="https://tex.s2cms.ru/svg/%5Cfrac%7Bd%7D%7Bd%20x%7D%20P(x)%3D%5Cfrac%7Bd%7D%7Bd%20x%7D%5Cleft(%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x%7D%7D%5Cright)%3D%5Cfrac%7Bd%7D%7Bd%20x%7D%5Cleft(%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B-1%7D%5Cright)%3D-%5Cleft(1%2Be%5E%7B-x%7D%5Cright)%5E%7B-2%7D%20%5Ccdot%20e%5E%7B-x%7D%20%5Ccdot-1" alt="\frac{d}{d x} P(x)=\frac{d}{d x}\left(\frac{1}{1+e^{-x}}\right)=\frac{d}{d x}\left(\left(1+e^{-x}\right)^{-1}\right)=-\left(1+e^{-x}\right)^{-2} \cdot e^{-x} \cdot-1" /> 
@@ -187,3 +188,40 @@ until we "converge" and are at an (almost) completely optimal state where the gr
 this optimal state of <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D" alt="\mathbf{w}" /> as <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B*%7D%20." alt="\mathbf{w}^{*} ." /> Each weight can either be increased or decreased - and only one of these
 operations will decrease the gradient and make it closer to 0. Hence we want to, over time, progress w to
 become closer to the global maximum. 
+
+## Derivative of Loglikelihood function (Choice 2)
+
+<img src="https://tex.s2cms.ru/svg/%5Cbegin%7Barray%7D%7Bl%7D%0AL(%5Cbeta)%3D%5Cprod_%7Bs%20i%20n%20y%20i%3D1%7D%20p%5Cleft(x_%7Bi%7D%5Cright)%20%5Ctimes%20%5Cprod_%7Bs%20i%20n%20y%20i%3D0%7D%5Cleft(1-p%5Cleft(x_%7Bi%7D%5Cright)%5Cright)%20%5C%5C%20%5C%5C%20%0AL(%5Cbeta)%3D%5Cprod%20p%5Cleft(x_%7Bi%7D%5Cright)%5E%7By_%7Bi%7D%7D%20%5Ctimes%5Cleft(1-p%5Cleft(x_%7Bi%7D%5Cright)%5Cright)%5E%7B1-y_%7Bi%7D%7D%20%20%5C%5C%20%5C%5C%0Al(%5Cbeta)%3D%5Csum_%7Bi%3D1%7D%5E%7Bs%7D%20y_%7Bi%7D%20%5Clog%20%5Cleft(p%5Cleft(x_%7Bi%7D%5Cright)%5Cright)%2B%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Clog%20%5Cleft(1-p%5Cleft(x_%7Bi%7D%5Cright)%5Cright)%20%20%5C%5C%20%5C%5C%0Al(%5Cbeta)%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20%5Clog%20%5Cleft(%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright)%2B%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Clog%20%5Cleft(%5Cfrac%7Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright)%20%5C%5C%20%5C%5C%0Al(%5Cbeta)%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%5Cleft%5B%5Clog%20%5Cleft(%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright)-%5Clog%20%5Cleft(%5Cfrac%7Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright)%5Cright%5D%2B%5Clog%20%5Cleft(%5Cfrac%7Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright)%20%5C%5C%20%5C%5C%0Al(%5Cbeta)%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%5Cleft%5B%5Clog%20%5Cleft(e%5E%7B%5Cbeta%20x_%7Bi%7D%7D%5Cright)%5Cright%5D%2B%5Clog%20%5Cleft(%5Cfrac%7Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%20%5Ctimes%20%5Cfrac%7Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%7D%7Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright)%20%5C%5C%20%5C%5C%0Al(%5Cbeta)%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20%5Cbeta%20x_%7Bi%7D%2B%5Clog%20%5Cleft(%5Cfrac%7B1%7D%7B1%2Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright)%20%5C%5C%20%5C%5C%0Al(%5Cbeta)%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20%5Cbeta%20x_%7Bi%7D-%5Clog%20%5Cleft(1%2Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%5Cright)%20%5C%5C%20%5C%5C%0A%5Cbeta%3D%5Carg%20%5Cmax%20_%7B%5Cbeta%7D%20l(%5Cbeta)%0A%5Cend%7Barray%7D%0A" alt="\begin{array}{l}
+L(\beta)=\prod_{s i n y i=1} p\left(x_{i}\right) \times \prod_{s i n y i=0}\left(1-p\left(x_{i}\right)\right) \\ \\ 
+L(\beta)=\prod p\left(x_{i}\right)^{y_{i}} \times\left(1-p\left(x_{i}\right)\right)^{1-y_{i}}  \\ \\
+l(\beta)=\sum_{i=1}^{s} y_{i} \log \left(p\left(x_{i}\right)\right)+\left(1-y_{i}\right) \log \left(1-p\left(x_{i}\right)\right)  \\ \\
+l(\beta)=\sum_{i=1}^{n} y_{i} \log \left(\frac{1}{1+e^{-\beta x_{i}}}\right)+\left(1-y_{i}\right) \log \left(\frac{e^{-\beta x_{i}}}{1+e^{-\beta x_{i}}}\right) \\ \\
+l(\beta)=\sum_{i=1}^{n} y_{i}\left[\log \left(\frac{1}{1+e^{-\beta x_{i}}}\right)-\log \left(\frac{e^{-\beta x_{i}}}{1+e^{-\beta x_{i}}}\right)\right]+\log \left(\frac{e^{-\beta x_{i}}}{1+e^{-\beta x_{i}}}\right) \\ \\
+l(\beta)=\sum_{i=1}^{n} y_{i}\left[\log \left(e^{\beta x_{i}}\right)\right]+\log \left(\frac{e^{-\beta x_{i}}}{1+e^{-\beta x_{i}}} \times \frac{e^{\beta x_{i}}}{e^{\beta x_{i}}}\right) \\ \\
+l(\beta)=\sum_{i=1}^{n} y_{i} \beta x_{i}+\log \left(\frac{1}{1+e^{\beta x_{i}}}\right) \\ \\
+l(\beta)=\sum_{i=1}^{n} y_{i} \beta x_{i}-\log \left(1+e^{\beta x_{i}}\right) \\ \\
+\beta=\arg \max _{\beta} l(\beta)
+\end{array}
+" />
+
+### Trascendental Equation
+
+<img src="https://tex.s2cms.ru/svg/%0Al(%5Cbeta)%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20%5Cbeta%20x_%7Bi%7D-%5Clog%20%5Cleft(1%2Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%5Cright)%20%5C%20%5C%20%5Ctext%7BTrascendental%20Equation!%7D%0A" alt="
+l(\beta)=\sum_{i=1}^{n} y_{i} \beta x_{i}-\log \left(1+e^{\beta x_{i}}\right)
+" />
+
+Given that we're facing a **Trascendental Equation**, (i.e., including not algebraic terms) then,  it cannot be computed exactly. Nevertheless, we can use **Numerical Methods** to approximate a solution. Right, let us consider the **Newton Rapshon method**.
+
+
+## Newton Rapshon method
+This method involves the first two terms of the Taylor Series:
+
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%26%5Cnabla_%7B%5Cbeta%7D%20l(%5Cbeta)%3D%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%2B%5Cleft(%5Cbeta-%5Cbeta%5E%7B*%7D%5Cright)%20%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%5C%5C%0A%26%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%2B%5Cleft(%5Cbeta-%5Cbeta%5E%7B*%7D%5Cright)%20%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%3D0%5C%5C%0A%26%5Cbeta%3D%5Cbeta%5E%7B*%7D-%5Cfrac%7B%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%7D%7B%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%7D%0A%5Cend%7Baligned%7D%0A" alt="
+\begin{aligned}
+&amp;\nabla_{\beta} l(\beta)=\nabla_{\beta} l\left(\beta^{*}\right)+\left(\beta-\beta^{*}\right) \nabla_{\beta \beta} l\left(\beta^{*}\right)\\
+&amp;\nabla_{\beta} l\left(\beta^{*}\right)+\left(\beta-\beta^{*}\right) \nabla_{\beta \beta} l\left(\beta^{*}\right)=0\\
+&amp;\beta=\beta^{*}-\frac{\nabla_{\beta} l\left(\beta^{*}\right)}{\nabla_{\beta \beta} l\left(\beta^{*}\right)}
+\end{aligned}
+" /> 
+
+
