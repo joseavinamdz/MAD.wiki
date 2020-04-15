@@ -73,7 +73,7 @@ Now, we have to plugin this two terms into the Newton Raphson equation for getti
 \beta^{(t+1)}=\beta^{(t)}+\left(X^{T} W^{(t)} X\right)^{-1} X\left(Y-\hat{Y}^{(t)}\right)
 \end{array}" />
 
-
+Finally, execute this for a number of iterations 't' until the value of <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" /> converges.
 
 
 
