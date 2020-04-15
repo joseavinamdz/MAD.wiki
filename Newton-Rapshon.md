@@ -57,14 +57,13 @@ and then, replace back <img src="https://tex.s2cms.ru/svg/p(x)" alt="p(x)" />:
 
 ## Matrix representation of Gradient Vector and Hessian Matrix
 
-$$
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%5Cnabla_%7B%5Cbeta%7D%20l%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%5Cleft%5By_%7Bi%7D-p%5Cleft(x_%7Bi%7D%5Cright)%5Cright%5D%20x_%7Bi%7D%20%26%20%26%20%5C%20%5C%20%5C%20%5C%C2%A0%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%20%26%3D-%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20p%5Cleft(x_%7Bi%7D%5Cright)%5Cleft(1-p%5Cleft(x_%7Bi%7D%5Cright))%20x_%7Bi%7D%5E%7BT%7D%20x_%7Bi%7D%5Cright.%5C%5C%20%0A%5Cnabla_%7B%5Cbeta%7D%20l%3DX%5E%7BT%7D(Y-P)%20%26%20%26%20%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%20%26%3D-X%5E%7BT%7D%20P(1-P)%20X%20%5C%5C%0A%26%20%26%20%20%5C%20%5C%20%5C%20%5C%C2%A0%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5C%20%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%20%26%3D-X%5E%7BT%7D%20W%20X%0A%5Cend%7Baligned%7D%0A" alt="
 \begin{aligned}
-\nabla_{\beta} l=\sum_{i=1}^{n}\left[y_{i}-p\left(x_{i}\right)\right] x_{i} & & \ \ \ \ \ \ \ \ \ \ \ \ \nabla_{\beta \beta} l &=-\sum_{i=1}^{n} p\left(x_{i}\right)\left(1-p\left(x_{i}\right)) x_{i}^{T} x_{i}\right.\\ 
-\nabla_{\beta} l=X^{T}(Y-P) & & \nabla_{\beta \beta} l &=-X^{T} P(1-P) X \\
-& &  \ \ \ \ \ \ \ \ \ \ \ \ \nabla_{\beta \beta} l &=-X^{T} W X
+\nabla_{\beta} l=\sum_{i=1}^{n}\left[y_{i}-p\left(x_{i}\right)\right] x_{i} &amp; &amp; \ \ \ \ \ \ \ \ \ \ \ \ \nabla_{\beta \beta} l &amp;=-\sum_{i=1}^{n} p\left(x_{i}\right)\left(1-p\left(x_{i}\right)) x_{i}^{T} x_{i}\right.\\ 
+\nabla_{\beta} l=X^{T}(Y-P) &amp; &amp; \nabla_{\beta \beta} l &amp;=-X^{T} P(1-P) X \\
+&amp; &amp;  \ \ \ \ \ \ \ \ \ \ \ \ \nabla_{\beta \beta} l &amp;=-X^{T} W X
 \end{aligned}
-$$
-
+" />
 
 
 
