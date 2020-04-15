@@ -17,9 +17,20 @@ p=\frac{\exp \left(\beta_{0}+\beta_{1} X\right)}{1+\exp \left(\beta_{0}+\beta_{1
 " />
 </p>
 
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0Ap%3D%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%0A" alt="
+(p - 1)=\frac{1}{1+\exp \left(\beta_{0}+\beta_{1} X\right)}
+" />
+</p>
+
 where <img src="https://tex.s2cms.ru/svg/p" alt="p" /> is the event probability. Depending on the sign of <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D" alt="\beta_{1}" />, <img src="https://tex.s2cms.ru/svg/p" alt="p" /> either increases or decreases with <img src="https://tex.s2cms.ru/svg/X" alt="X" /> and follows a “sigmoidal” trend. If <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D%20%3D%201" alt="\beta_{1} = 1" /> then <img src="https://tex.s2cms.ru/svg/p" alt="p" /> does not depend on <img src="https://tex.s2cms.ru/svg/X" alt="X" />.
 
-https://github.com/joseavinamdz/MAD/blob/master/images/probability-logit.png
+
+|![](https://github.com/joseavinamdz/MAD/blob/master/images/probability-logit.png)|
+|:--:| 
+| *Space* |
+***
+
 
 <!--
 [![CodePath](https://i.imgur.com/XgxWfyF.png)](http://codepath.com)
