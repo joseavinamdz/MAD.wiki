@@ -1,6 +1,3 @@
-# Model Formalism
-
-
 The logistic regression model is widely used for modelling the probability of an event as a function of one or more predictors. For a single predictor X model stipulates that the log odds of “success” is:
 
 <p align=center>
@@ -9,7 +6,7 @@ The logistic regression model is widely used for modelling the probability of an
 " />
 </p>
 
-## Assumption of Logistic Regression Model
+# Assumption of Logistic Regression Model
 
 <p align=center>
 <img src="https://tex.s2cms.ru/svg/p(x%3B%5Cbeta)%3D%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20x%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20x%5Cright)%7D%20%3D%20%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta%5E%7BT%7DX%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta%5E%7BT%7DX%5Cright)%7D" alt="p(x;\beta)=\frac{\exp \left(\beta_{0}+\beta_{1} x\right)}{1+\exp \left(\beta_{0}+\beta_{1} x\right)} = \frac{\exp \left(\beta^{T}X\right)}{1+\exp \left(\beta^{T}X\right)}" />
@@ -76,7 +73,7 @@ is changed, **Least Squared Error will result in a non-convex loss function with
 
 
 
-## Learning
+# Learning
 
 Learning, also called training, means determining the parameters <img src="https://tex.s2cms.ru/svg/%5C(w%3D%5C)%20%5C(%5Cleft(w_%7B1%7D%2C%20%5Ccdots%2C%20w_%7Bd%7D%5Cright)%5C)%20and%20%5C(b%5C)" alt="\(w=\) \(\left(w_{1}, \cdots, w_{d}\right)\) and \(b\)" /> that fit the given dataset in the sense that the resulting error in doing so is as small as computationally feasible. (There are other
 criteria like avoiding overfitting or having small generalization error, which we will deal with in subsequent lectures.) So learning entails optimization in one sense or another. Some may even exaggerate the matter by claiming intelligence is optimization.
