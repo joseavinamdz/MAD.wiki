@@ -20,7 +20,7 @@ We need to compute this for **t** iterations, then <img src="https://tex.s2cms.r
 The Newton Rapshon equation involves computing the gradient with respect to <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" />, therefore let's compute both: <img src="https://tex.s2cms.ru/svg/%0A%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="
 \nabla_{\beta} l\left(\beta^{t}\right)" /> and <img src="https://tex.s2cms.ru/svg/%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="\nabla_{\beta \beta} l\left(\beta^{t}\right)" />.
 
-## Computing <img src="https://tex.s2cms.ru/svg/%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="\nabla_{\beta} l\left(\beta^{t}\right)" />
+## Computing the Gradient Vector <img src="https://tex.s2cms.ru/svg/%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="\nabla_{\beta} l\left(\beta^{t}\right)" />
 
 <img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%5Cnabla_%7B%5Cbeta%7D%20l%20%26%3D%5Cnabla_%7B%5Cbeta%7D%20%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20%5Cbeta%20x_%7Bi%7D-%5Clog%20%5Cleft(1%2Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%5Cright)%20%5C%5C%0A%5Cnabla_%7B%5Cbeta%7D%20l%20%26%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20%5Cnabla_%7B%5Cbeta%7D%5Cleft%5By_%7Bi%7D%20%5Cbeta%20x_%7Bi%7D-%5Clog%20%5Cleft(1%2Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%5Cright)%5Cright%5D%20%5C%5C%0A%5Cnabla_%7B%5Cbeta%7D%20l%20%26%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20%5Cnabla_%7B%5Cbeta%7D%5Cleft%5By_%7Bi%7D%20%5Cbeta%20x_%7Bi%7D%5Cright%5D-%5Cnabla_%7B%5Cbeta%7D%5Cleft%5B%5Clog%20%5Cleft(1%2Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%5Cright)%5Cright%5D%20%5C%5C%0A%5Cnabla_%7B%5Cbeta%7D%20l%20%26%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20x_%7Bi%7D-%5Cleft%5B%5Cfrac%7B1%7D%7B1%2Be%5E%7B%5Cbeta%20x_%7Bi%7D%7D%7D%20e%5E%7B%5Cbeta%20x_%7Bi%7D%7D%20x_%7Bi%7D%5Cright%5D%20%5C%5C%0A%5Cnabla_%7B%5Cbeta%7D%20l%20%26%20%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20x_%7Bi%7D-%5Cleft%5B%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%20x_%7Bi%7D%5Cright%5D%5C%5C%0A%5Cnabla_%7B%5Cbeta%7D%20l%20%26%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20y_%7Bi%7D%20x_%7Bi%7D-%5Cleft%5Bp%5Cleft(x_%7Bi%7D%5Cright)%20x_%7Bi%7D%5Cright%5D%5C%5C%0A%5Cnabla_%7B%5Cbeta%7D%20l%20%26%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%5Cleft%5By_%7Bi%7D-p%5Cleft(x_%7Bi%7D%5Cright)%5Cright%5D%20x_%7Bi%7D%0A%5Cend%7Baligned%7D%0A" alt="
 \begin{aligned}
@@ -34,7 +34,7 @@ The Newton Rapshon equation involves computing the gradient with respect to <img
 \end{aligned}
 " />
 
-## Compute  <img src="https://tex.s2cms.ru/svg/%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="\nabla_{\beta \beta} l\left(\beta^{t}\right)" /> (the so called **Hessian Matrix**). 
+## Computing the Hessian Matrix  <img src="https://tex.s2cms.ru/svg/%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)" alt="\nabla_{\beta \beta} l\left(\beta^{t}\right)" />.
 
 The Hessian Matrix consists of **second order derivates with respect to <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" /> coefficients**
 
@@ -49,12 +49,21 @@ The Hessian Matrix consists of **second order derivates with respect to <img src
 \end{aligned}
 " />
 
-and then, replace back the <img src="https://tex.s2cms.ru/svg/p(x)" alt="p(x)" />:
+and then, replace back <img src="https://tex.s2cms.ru/svg/p(x)" alt="p(x)" />:
 
 <img src="https://tex.s2cms.ru/svg/%0A%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D-%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20p%5Cleft(x_%7Bi%7D%5Cright)%5Cleft(1-p%5Cleft(x_%7Bi%7D%5Cright))%20x_%7Bi%7D%5E%7BT%7D%20x_%7Bi%7D%5Cright.%0A" alt="
 \nabla_{\beta \beta} l=-\sum_{i=1}^{n} p\left(x_{i}\right)\left(1-p\left(x_{i}\right)) x_{i}^{T} x_{i}\right.
 " />
 
+## Matrix representation of Gradient Vector and Hessian Matrix
+
+$$
+\begin{aligned}
+\nabla_{\beta} l=\sum_{i=1}^{n}\left[y_{i}-p\left(x_{i}\right)\right] x_{i} & & \ \ \ \ \ \ \ \ \ \ \ \ \nabla_{\beta \beta} l &=-\sum_{i=1}^{n} p\left(x_{i}\right)\left(1-p\left(x_{i}\right)) x_{i}^{T} x_{i}\right.\\ 
+\nabla_{\beta} l=X^{T}(Y-P) & & \nabla_{\beta \beta} l &=-X^{T} P(1-P) X \\
+& &  \ \ \ \ \ \ \ \ \ \ \ \ \nabla_{\beta \beta} l &=-X^{T} W X
+\end{aligned}
+$$
 
 
 
