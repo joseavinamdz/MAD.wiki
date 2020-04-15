@@ -213,19 +213,4 @@ l(\beta)=\sum_{i=1}^{n} y_{i} \beta x_{i}-\log \left(1+e^{\beta x_{i}}\right)
 Given that we're facing a **Trascendental Equation**, (i.e., including not algebraic terms) then,  it cannot be computed exactly. Nevertheless, we can use **Numerical Methods** to approximate a solution. Right, let us consider the **Newton Rapshon method**.
 
 
-## Newton Rapshon method
-This method involves the first two terms of the Taylor Series:
 
-<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%26%5Cnabla_%7B%5Cbeta%7D%20l(%5Cbeta)%3D%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%2B%5Cleft(%5Cbeta-%5Cbeta%5E%7B*%7D%5Cright)%20%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%5C%5C%0A%26%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%2B%5Cleft(%5Cbeta-%5Cbeta%5E%7B*%7D%5Cright)%20%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%3D0%5C%5C%0A%26%5Cbeta%3D%5Cbeta%5E%7B*%7D-%5Cfrac%7B%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%7D%7B%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7B*%7D%5Cright)%7D%0A%5Cend%7Baligned%7D%0A" alt="
-\begin{aligned}
-&amp;\nabla_{\beta} l(\beta)=\nabla_{\beta} l\left(\beta^{*}\right)+\left(\beta-\beta^{*}\right) \nabla_{\beta \beta} l\left(\beta^{*}\right)\\
-&amp;\nabla_{\beta} l\left(\beta^{*}\right)+\left(\beta-\beta^{*}\right) \nabla_{\beta \beta} l\left(\beta^{*}\right)=0\\
-&amp;\beta=\beta^{*}-\frac{\nabla_{\beta} l\left(\beta^{*}\right)}{\nabla_{\beta \beta} l\left(\beta^{*}\right)}
-\end{aligned}
-" /> 
-
-We need to compute this for **t** iterations:
-
-<img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%5E%7Bt%2B1%7D%3D%5Cbeta%5E%7Bt%7D-%5Cfrac%7B%5Cnabla_%7B%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)%7D%7B%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%5Cleft(%5Cbeta%5E%7Bt%7D%5Cright)%7D%0A" alt="
-\beta^{t+1}=\beta^{t}-\frac{\nabla_{\beta} l\left(\beta^{t}\right)}{\nabla_{\beta \beta} l\left(\beta^{t}\right)}
-" />
