@@ -73,7 +73,15 @@ Now, we have to plugin this two terms into the Newton Raphson equation for getti
 \beta^{(t+1)}=\beta^{(t)}+\left(X^{T} W^{(t)} X\right)^{-1} X\left(Y-\hat{Y}^{(t)}\right)
 \end{array}" />
 
-Finally, execute this for a number of iterations 't' until the value of <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" /> converges.
+Right, execute this for a number of iterations 't' until the value of <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" /> converges. Finally, once the coefficients have been estimated, we can then plug in the values of some feature vector 'X' to estimate the probability of it belonging to a specific class:
 
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0Ap(X)%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%20X%7D%7D%0A" alt="
+p(X)=\frac{1}{1+e^{-\beta X}}
+" />
+</p>
 
+We should choose a threshold parameter above which it is <img src="https://tex.s2cms.ru/svg/%0Aclass%20%3D%201%0A" alt=" class = 1
+" /> and below which it is <img src="https://tex.s2cms.ru/svg/%0Aclass%20%3D%200%0A" alt="
+class = 0 " />.
 
