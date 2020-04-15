@@ -38,6 +38,23 @@ The Newton Rapshon equation involves computing the gradient with respect to <img
 
 The Hessian Matrix consists of **second order derivates with respect to <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%0A" alt="\beta" /> coefficients**
 
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%26%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D%5Cnabla_%7B%5Cbeta%7D%20%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%5Cleft%5By_%7Bi%7D-p%5Cleft(x_%7Bi%7D%5Cright)%5Cright%5D%20x_%7Bi%7D%5C%5C%0A%26%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20%5Cnabla_%7B%5Cbeta%7D%5Cleft%5By_%7Bi%7D-p%5Cleft(x_%7Bi%7D%5Cright)%5Cright%5D%20x_%7Bi%7D%5C%5C%0A%26%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20%5Cnabla_%7B%5Cbeta%7D-p%5Cleft(x_%7Bi%7D%5Cright)%20x_%7Bi%7D%5C%5C%0A%26%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20%5Cnabla_%7B%5Cbeta%7D-%5Cleft%5B%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright%5D%20x_%7Bi%7D%20%5C%5C%0A%26%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%5Cleft%5B%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright%5D%5E%7B2%7D%20e%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%5Cleft(-x_%7Bi%7D%5Cright)%20x_%7Bi%7D%20%5C%5C%0A%26%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D-%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%5Cleft%5B%5Cfrac%7Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright%5D%5Cleft%5B%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%20x_%7Bi%7D%7D%7D%5Cright%5D%20x_%7Bi%7D%5E%7BT%7D%20x_%7Bi%7D%0A%5Cend%7Baligned%7D%0A" alt="
+\begin{aligned}
+&amp;\nabla_{\beta \beta} l=\nabla_{\beta} \sum_{i=1}^{n}\left[y_{i}-p\left(x_{i}\right)\right] x_{i}\\
+&amp;\nabla_{\beta \beta} l=\sum_{i=1}^{n} \nabla_{\beta}\left[y_{i}-p\left(x_{i}\right)\right] x_{i}\\
+&amp;\nabla_{\beta \beta} l=\sum_{i=1}^{n} \nabla_{\beta}-p\left(x_{i}\right) x_{i}\\
+&amp;\nabla_{\beta \beta} l=\sum_{i=1}^{n} \nabla_{\beta}-\left[\frac{1}{1+e^{-\beta x_{i}}}\right] x_{i} \\
+&amp;\nabla_{\beta \beta} l=\sum_{i=1}^{n}\left[\frac{1}{1+e^{-\beta x_{i}}}\right]^{2} e^{-\beta x_{i}}\left(-x_{i}\right) x_{i} \\
+&amp;\nabla_{\beta \beta} l=-\sum_{i=1}^{n}\left[\frac{e^{-\beta x_{i}}}{1+e^{-\beta x_{i}}}\right]\left[\frac{1}{1+e^{-\beta x_{i}}}\right] x_{i}^{T} x_{i}
+\end{aligned}
+" />
+
+and then, replace back the <img src="https://tex.s2cms.ru/svg/p(x)" alt="p(x)" />:
+
+<img src="https://tex.s2cms.ru/svg/%0A%5Cnabla_%7B%5Cbeta%20%5Cbeta%7D%20l%3D-%5Csum_%7Bi%3D1%7D%5E%7Bn%7D%20p%5Cleft(x_%7Bi%7D%5Cright)%5Cleft(1-p%5Cleft(x_%7Bi%7D%5Cright))%20x_%7Bi%7D%5E%7BT%7D%20x_%7Bi%7D%5Cright.%0A" alt="
+\nabla_{\beta \beta} l=-\sum_{i=1}^{n} p\left(x_{i}\right)\left(1-p\left(x_{i}\right)) x_{i}^{T} x_{i}\right.
+" />
+
 
 
 
