@@ -1,7 +1,7 @@
 # _Logistic Regression_
 
 
-The logistic regression model is widely used in biomedical settings to model the probability of an event as a function of one or more predictors. For a single predictor X model stipulates that the log odds of “success” is:
+The logistic regression model is widely used for modelling the probability of an event as a function of one or more predictors. For a single predictor X model stipulates that the log odds of “success” is:
 
 <p align=center>
 <img src="https://tex.s2cms.ru/svg/%0A%5Clog%20%5Cleft(%5Cfrac%7Bp%7D%7B1-p%7D%5Cright)%3D%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%0A" alt="
@@ -9,21 +9,19 @@ The logistic regression model is widely used in biomedical settings to model the
 " />
 </p>
 
-or, equivalently, as
+## Assumption of Logistic Regression Model
 
 <p align=center>
-<img src="https://tex.s2cms.ru/svg/%0Ap%3D%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%0A" alt="
-p=\frac{\exp \left(\beta_{0}+\beta_{1} X\right)}{1+\exp \left(\beta_{0}+\beta_{1} X\right)}
-" />
+<img src="https://tex.s2cms.ru/svg/p(x%3B%5Cbeta)%3D%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20x%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20x%5Cright)%7D%20%3D%20%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta%5E%7BT%7DX%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta%5E%7BT%7DX%5Cright)%7D" alt="p(x;\beta)=\frac{\exp \left(\beta_{0}+\beta_{1} x\right)}{1+\exp \left(\beta_{0}+\beta_{1} x\right)} = \frac{\exp \left(\beta^{T}X\right)}{1+\exp \left(\beta^{T}X\right)}" />
 </p>
 
 <p align=center>
-<img src="https://tex.s2cms.ru/svg/%0Ap%3D%5Cfrac%7B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%7B1%2B%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%0A" alt="
-(p - 1)=\frac{1}{1+\exp \left(\beta_{0}+\beta_{1} X\right)}
-" />
+<img src="https://tex.s2cms.ru/svg/1-p(x%3B%5Cbeta)%20%3D%20%5Cfrac%7B1%7D%7B1%20%2B%20%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%20%3D%20%5Cfrac%7B1%7D%7B1%20%2B%20%5Cexp%20%5Cleft(%5Cbeta%5E%7BT%7DX%5Cright)%7D" alt="1-p(x;\beta) = \frac{1}{1 + \exp \left(\beta_{0}+\beta_{1} X\right)} = \frac{1}{1 + \exp \left(\beta^{T}X\right)}" />
 </p>
 
-where <img src="https://tex.s2cms.ru/svg/p" alt="p" /> is the event probability. Depending on the sign of <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D" alt="\beta_{1}" />, <img src="https://tex.s2cms.ru/svg/p" alt="p" /> either increases or decreases with <img src="https://tex.s2cms.ru/svg/X" alt="X" /> and follows a “sigmoidal” trend. If <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D%20%3D%201" alt="\beta_{1} = 1" /> then <img src="https://tex.s2cms.ru/svg/p" alt="p" /> does not depend on <img src="https://tex.s2cms.ru/svg/X" alt="X" />.
+where <img src="https://tex.s2cms.ru/svg/p(x)%20%5Cin%20%5Cleft%5B0%2C1%5Cright%5D" alt="p(x) \in \left[0,1\right]" /> and <img src="https://tex.s2cms.ru/svg/%5C%20x%20%5Cin%20%5CR" alt="\ x \in \R" />
+
+<img src="https://tex.s2cms.ru/svg/p" alt="p" /> is the event probability. Depending on the sign of <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D" alt="\beta_{1}" />, <img src="https://tex.s2cms.ru/svg/p" alt="p" /> either increases or decreases with <img src="https://tex.s2cms.ru/svg/X" alt="X" /> and follows a “sigmoidal” trend. If <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D%20%3D%201" alt="\beta_{1} = 1" /> then <img src="https://tex.s2cms.ru/svg/p" alt="p" /> does not depend on <img src="https://tex.s2cms.ru/svg/X" alt="X" />.
 
 
 |![](https://github.com/joseavinamdz/MAD/blob/master/images/probability-logit.png)|
