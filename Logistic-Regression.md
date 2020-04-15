@@ -1,3 +1,10 @@
-# _Logistic Regression_
+# Definition
 
-## Definition
+
+# Binomial Logistic Regression
+
+
+# Multinomial Logistic Regression
+
+
+
