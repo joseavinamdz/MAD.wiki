@@ -111,19 +111,19 @@ R S S=\sum_{i=1}^{n} e_{i}^{2} &amp; R S S=e^{T} e
 <img src="https://tex.s2cms.ru/svg/A%3Dn%20%5Ctimes%20m%20%5Coperatorname%7Bmatrix%7D%20%3B%20A%20%5Cperp%20x" alt="A=n \times m \operatorname{matrix} ; A \perp x" /> 
 </p>
 
-<p align=center>
+<p>
 <img src="https://tex.s2cms.ru/svg/y%3DA%20%5Crightarrow%20%5Cfrac%7B%5Cdelta%20y%7D%7B%5Cdelta%20x%7D%3D0" alt="y=A \rightarrow \frac{\delta y}{\delta x}=0" /> 
 </p>
 
-<p align=center>
+<p>
 <img src="https://tex.s2cms.ru/svg/y%3DA%20x%20%5Crightarrow%20%5Cfrac%7B%5Cdelta%20y%7D%7B%5Cdelta%20x%7D%3DA" alt="y=A x \rightarrow \frac{\delta y}{\delta x}=A" /> 
 </p>
 
-<p align=center>
+<p>
 <img src="https://tex.s2cms.ru/svg/y%3Dx%20A%20%5Crightarrow%20%5Cfrac%7B%5Cdelta%20y%7D%7B%5Cdelta%20x%7D%3DA%5E%7BT%7D" alt="y=x A \rightarrow \frac{\delta y}{\delta x}=A^{T}" /> 
 </p>
 
-<p align=center>
+<p>
 <img src="https://tex.s2cms.ru/svg/y%3Dx%5E%7BT%7D%20A%20x%20%5Crightarrow%20%5Cfrac%7B%5Cdelta%20y%7D%7B%5Cdelta%20x%7D%3D2%20x%5E%7BT%7D%20A" alt="y=x^{T} A x \rightarrow \frac{\delta y}{\delta x}=2 x^{T} A" />
 </p>
 
@@ -135,4 +135,22 @@ R S S=y^{T} y-y^{T} X \widehat{\boldsymbol{\beta}}-\widehat{\boldsymbol{\beta}} 
 0-\boldsymbol{y}^{T} \boldsymbol{X}-\left(\boldsymbol{X}^{T} \boldsymbol{y}\right)^{T}+2 \widehat{\boldsymbol{\beta}}^{T} \boldsymbol{X}^{T} \boldsymbol{X}=0 \\ \\
 0-\boldsymbol{y}^{T} \boldsymbol{X}-\boldsymbol{y}^{T} \boldsymbol{X}+2 \widehat{\boldsymbol{\beta}}^{T} \boldsymbol{X}^{T} \boldsymbol{X}=0
 \end{array}
+" />
+
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%262%20%5Cwidehat%7B%5Cboldsymbol%7B%5Cbeta%7D%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%3D2%20%5Cboldsymbol%7By%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%20%5Cquad%20%5Cwidehat%7B%5Cboldsymbol%7B%5Cbeta%7D%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%3D%5Cboldsymbol%7By%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5C%5C%0A%26%5Cwidehat%7B%5Cboldsymbol%7B%5Cbeta%7D%7D%5E%7BT%7D%3D%5Cboldsymbol%7By%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5Cleft(%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5Cright)%5E%7B-1%7D%20%5Cquad%20%5Cboldsymbol%7B%5Chat%20%7B%20%5Cbeta%20%7D%7D%3D%5Cleft(%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5Cright)%5E%7B-1%7D%20%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7By%7D%0A%5Cend%7Baligned%7D%0A" alt="
+\begin{aligned}
+&amp;2 \widehat{\boldsymbol{\beta}}^{T} \boldsymbol{X}^{T} \boldsymbol{X}=2 \boldsymbol{y}^{T} \boldsymbol{X} \\ \\ \quad \widehat{\boldsymbol{\beta}}^{T} \boldsymbol{X}^{T} \boldsymbol{X}=\boldsymbol{y}^{T} \boldsymbol{X}\\ \\
+&amp;\widehat{\boldsymbol{\beta}}^{T}=\boldsymbol{y}^{T} \boldsymbol{X}\left(\boldsymbol{X}^{T} \\ \\ \boldsymbol{X}\right)^{-1} \quad \boldsymbol{\hat { \beta }}=\left(\boldsymbol{X}^{T} \boldsymbol{X}\right)^{-1} \boldsymbol{X}^{T} \boldsymbol{y}
+\end{aligned}
+" />
+
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%262%20%5Cwidehat%7B%5Cboldsymbol%7B%5Cbeta%7D%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%3D2%20%5Cboldsymbol%7By%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%20%5Cquad%20%5Cwidehat%7B%5Cboldsymbol%7B%5Cbeta%7D%7D%5E%7BT%7D%20%0A%5C%5C%20%5C%5C%20%26%20%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%3D%5Cboldsymbol%7By%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%0A%5C%5C%20%5C%5C%0A%26%5Cwidehat%7B%5Cboldsymbol%7B%5Cbeta%7D%7D%5E%7BT%7D%3D%5Cboldsymbol%7By%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5Cleft(%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5Cright)%5E%7B-1%7D%20%5Cquad%20%0A%5C%5C%20%5C%5C%0A%26%20%5Cboldsymbol%7B%5Chat%20%7B%20%5Cbeta%20%7D%7D%3D%5Cleft(%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7BX%7D%5Cright)%5E%7B-1%7D%20%5Cboldsymbol%7BX%7D%5E%7BT%7D%20%5Cboldsymbol%7By%7D%0A%5Cend%7Baligned%7D%0A" alt="
+\begin{aligned}
+&amp;2 \widehat{\boldsymbol{\beta}}^{T} \boldsymbol{X}^{T} \boldsymbol{X}=2 \boldsymbol{y}^{T} \boldsymbol{X} \quad \widehat{\boldsymbol{\beta}}^{T} 
+\\ \\ &amp; \boldsymbol{X}^{T} \boldsymbol{X}=\boldsymbol{y}^{T} \boldsymbol{X}
+\\ \\
+&amp;\widehat{\boldsymbol{\beta}}^{T}=\boldsymbol{y}^{T} \boldsymbol{X}\left(\boldsymbol{X}^{T} \boldsymbol{X}\right)^{-1} \quad 
+\\ \\
+&amp; \boldsymbol{\hat { \beta }}=\left(\boldsymbol{X}^{T} \boldsymbol{X}\right)^{-1} \boldsymbol{X}^{T} \boldsymbol{y}
+\end{aligned}
 " />
