@@ -13,6 +13,11 @@ The logistic regression model is widely used for modelling the probability of an
 " />
 </p>
 
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0A%5Clog%20%5Cleft(%5Cfrac%7Bp%7D%7B1-p%7D%5Cright)%3D%5Cbeta%5E%7BT%7DX%0A" alt="
+\log \left(\frac{p}{1-p}\right)=\beta^{T}X
+" />
+</p>
 
 # Multinomial Logistic Regression
 
@@ -29,25 +34,26 @@ The logistic regression model is widely used for modelling the probability of an
 </p>
 
 <p>
-<img src="https://tex.s2cms.ru/svg/%0Aln%20%5Cleft(%20%5Cfrac%7Bp%7D%7B1-p%7D%20%5Cright)%20%5C%20%3D%20%5C%20%0A%5Cbeta_%7B1%7D%20x_%7B1%7D%2C%20%5C%0A%5Cbeta_%7B2%7D%20x_%7B2%7D%20%5C%0A%2C%5Cldots%2C%20%5C%0A%5Cbeta_%7Bn%7D%20x_%7Bn%7D%0A" alt="
+<img src="https://tex.s2cms.ru/svg/%0Aln%20%5Cleft(%20%5Cfrac%7Bp%7D%7B1-p%7D%20%5Cright)%20%5C%20%3D%20%5C%20%0A%5Cbeta_%7B0%7D%20%2C%20%5C%0A%5Cbeta_%7B1%7D%20x_%7B1%7D%20%5C%0A%2C%5Cldots%2C%20%5C%0A%5Cbeta_%7Bn%7D%20x_%7Bn%7D%0A" alt="
 ln \left( \frac{p}{1-p} \right) \ = \ 
-\beta_{1} x_{1}, \
-\beta_{2} x_{2} \
+\beta_{0}, \
+\beta_{1} x_{1} \
 ,\ldots, \
 \beta_{n} x_{n}
 " />
 </p>
 
 <p>
-<img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%5E%7BT%7DX%20%3D%20%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A%5Cbeta_%7B1%7D%20%5C%5C%0A%5Cbeta_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Cbeta_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%5E%7BT%7D%20%5Ccdot%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%0A%5Cleft%5B%0A%5Cbeta_%7B1%7D%2C%20%20%5C%20%5Cbeta_%7B2%7D%2C%20%5C%20%5Cdots%20%5C%20%2C%20%5C%20%5Cbeta_%7Bn%7D%5Cright%5D%20%0A%5Ccdot%0A%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%5Cbeta_%7B1%7D%20x_%7B1%7D%2B%20%5Cbeta_%7B2%7D%20x_%7B2%7D%2B%20%2C%5Cldots%2C%20%2B%20%5Cbeta_%7Bn%7D%20x_%7Bn%7D%20%5C%20%3D%20%20%5C%20%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%20%5Cbeta_%7Bi%7D%20x_%7Bi%7D%0A" alt="
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%5E%7BT%7DX%20%3D%20%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A%5Cbeta_%7B0%7D%20%5C%5C%0A%5Cbeta_%7B1%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Cbeta_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%5E%7BT%7D%20%5Ccdot%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A1%20%5C%5C%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%0A%5Cleft%5B%0A%5Cbeta_%7B0%7D%2C%20%5Cbeta_%7B1%7D%2C%20%20%5C%20%5Cbeta_%7B2%7D%2C%20%5C%20%5Cdots%20%5C%20%2C%20%5C%20%5Cbeta_%7Bn%7D%5Cright%5D%20%0A%5Ccdot%0A%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A1%5C%5C%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7D%20x_%7B1%7D%2B%20%5Cbeta_%7B2%7D%20x_%7B2%7D%2B%20%2C%5Cldots%2C%20%2B%20%5Cbeta_%7Bn%7D%20x_%7Bn%7D%20%5C%20%3D%20%20%5Cbeta_%7B0%7D%20%2B%20%5C%20%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%20%5Cbeta_%7Bi%7D%20x_%7Bi%7D%0A" alt="
 \beta^{T}X = \left[\begin{array}{c}
+\beta_{0} \\
 \beta_{1} \\
-\beta_{2} \\
 \cdot \\
 \cdot \\
 \cdot \\
 \beta_{n}
 \end{array}\right]^{T} \cdot\left[\begin{array}{c}
+1 \\
 x_{1} \\
 x_{2} \\
 \cdot \\
@@ -55,17 +61,19 @@ x_{2} \\
 x_{n}
 \end{array}\right]=
 \left[
-\beta_{1},  \ \beta_{2}, \ \dots \ , \ \beta_{n}\right] 
+\beta_{0}, \beta_{1},  \ \beta_{2}, \ \dots \ , \ \beta_{n}\right] 
 \cdot
 \left[\begin{array}{c}
+1\\
 x_{1} \\
 x_{2} \\
 \cdot \\
 \cdot \\
 \cdot \\
 x_{n}
-\end{array}\right]=\beta_{1} x_{1}+ \beta_{2} x_{2}+ ,\ldots, + \beta_{n} x_{n} \ =  \ \sum_{i=1}^{m} \beta_{i} x_{i}
-" /></p>
+\end{array}\right]=\beta_{0} + \beta_{1} x_{1}+ \beta_{2} x_{2}+ ,\ldots, + \beta_{n} x_{n} \ =  \beta_{0} + \ \sum_{i=1}^{m} \beta_{i} x_{i}
+" />
+</p>
 
 <!--
 <p align=center>
@@ -76,8 +84,8 @@ x_{n}
 -->
 
 <p align=center>
-<img src="https://tex.s2cms.ru/svg/%0Aln%20%5Cleft(%20%5Cfrac%7Bp%7D%7B1-p%7D%20%5Cright)%20%5C%20%3D%20%5C%20%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%20%5Cbeta_%7Bi%7D%20x_%7Bi%7D%0A" alt="
-ln \left( \frac{p}{1-p} \right) \ = \ \sum_{i=1}^{m} \beta_{i} x_{i}
+<img src="https://tex.s2cms.ru/svg/%0Aln%20%5Cleft(%20%5Cfrac%7Bp%7D%7B1-p%7D%20%5Cright)%20%5C%20%3D%20%5Cbeta_%7B0%7D%20%2B%20%5C%20%20%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%20%5Cbeta_%7Bi%7D%20x_%7Bi%7D%0A" alt="
+ln \left( \frac{p}{1-p} \right) \ = \beta_{0} + \  \sum_{i=1}^{m} \beta_{i} x_{i}
 " />
 </p>
 
@@ -107,6 +115,7 @@ x_{i p}
 \end{array}\right]
 " />
 </p>
+
 
 # Assumption of Logistic Regression Model
 
