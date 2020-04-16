@@ -2,6 +2,12 @@
 The logistic regression model is widely used for modelling the probability of an event as a function of one or more predictors. For a single predictor X model stipulates that the log odds of “success” is:
 
 <p align=center>
+<img src="https://tex.s2cms.ru/svg/%0A%5Csigma(x)%20%5C%20%3D%20%5C%20%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%20%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7Dx%7D%7D%0A" alt="
+\sigma(x) \ = \ \frac{1}{1+e^{- \beta_{0} + \beta_{1}x}}
+" />
+</p>
+
+<p align=center>
 <img src="https://tex.s2cms.ru/svg/%0A%5Clog%20%5Cleft(%5Cfrac%7Bp%7D%7B1-p%7D%5Cright)%3D%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%0A" alt="
 \log \left(\frac{p}{1-p}\right)=\beta_{0}+\beta_{1} X
 " />
@@ -9,13 +15,20 @@ The logistic regression model is widely used for modelling the probability of an
 
 
 # Multinomial Logistic Regression
-<p align=center>
+
+<p>
+<img src="https://tex.s2cms.ru/svg/%0A%5Csigma(x)%20%5C%20%3D%20%5C%20%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%20%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7D%20x_%7B1%7D%20%2B%20%5C%20%5Cdots%20%5C%20%2B%20%5Cbeta_%7Bn%7D%20x_%7Bn%7D%20%20%20%7D%7D%0A" alt="
+\sigma(x) \ = \ \frac{1}{1+e^{- \beta_{0} + \beta_{1} x_{1} + \ \dots \ + \beta_{n} x_{n}   }}
+" />
+</p>
+
+<p align>
 <img src="https://tex.s2cms.ru/svg/%0A%5Clog%20%5Cleft(%5Cfrac%7Bp%7D%7B1-p%7D%5Cright)%3D%5Cbeta%5E%7BT%7DX%0A" alt="
 \log \left(\frac{p}{1-p}\right)=\beta^{T}X
 " />
 </p>
 
-<p align=center>
+<p>
 <img src="https://tex.s2cms.ru/svg/%0Aln%20%5Cleft(%20%5Cfrac%7Bp%7D%7B1-p%7D%20%5Cright)%20%5C%20%3D%20%5C%20%0A%5Cbeta_%7B1%7D%20x_%7B1%7D%2C%20%5C%0A%5Cbeta_%7B2%7D%20x_%7B2%7D%20%5C%0A%2C%5Cldots%2C%20%5C%0A%5Cbeta_%7Bn%7D%20x_%7Bn%7D%0A" alt="
 ln \left( \frac{p}{1-p} \right) \ = \ 
 \beta_{1} x_{1}, \
@@ -25,7 +38,7 @@ ln \left( \frac{p}{1-p} \right) \ = \
 " />
 </p>
 
-<p align=center>
+<p>
 <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%5E%7BT%7DX%20%3D%20%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A%5Cbeta_%7B1%7D%20%5C%5C%0A%5Cbeta_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Cbeta_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%5E%7BT%7D%20%5Ccdot%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%0A%5Cleft%5B%0A%5Cbeta_%7B1%7D%2C%20%20%5C%20%5Cbeta_%7B2%7D%2C%20%5C%20%5Cdots%20%5C%20%2C%20%5C%20%5Cbeta_%7Bn%7D%5Cright%5D%20%0A%5Ccdot%0A%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%5Cbeta_%7B1%7D%20x_%7B1%7D%2B%20%5Cbeta_%7B2%7D%20x_%7B2%7D%2B%20%2C%5Cldots%2C%20%2B%20%5Cbeta_%7Bn%7D%20x_%7Bn%7D%20%5C%20%3D%20%20%5C%20%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%20%5Cbeta_%7Bi%7D%20x_%7Bi%7D%0A" alt="
 \beta^{T}X = \left[\begin{array}{c}
 \beta_{1} \\
@@ -65,6 +78,33 @@ x_{n}
 <p align=center>
 <img src="https://tex.s2cms.ru/svg/%0Aln%20%5Cleft(%20%5Cfrac%7Bp%7D%7B1-p%7D%20%5Cright)%20%5C%20%3D%20%5C%20%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%20%5Cbeta_%7Bi%7D%20x_%7Bi%7D%0A" alt="
 ln \left( \frac{p}{1-p} \right) \ = \ \sum_{i=1}^{m} \beta_{i} x_{i}
+" />
+</p>
+
+<p>
+<img src="https://tex.s2cms.ru/svg/%0Ay%3D%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0Ay_%7B1%7D%20%5C%5C%0Ay_%7B2%7D%20%5C%5C%0A%5Cvdots%20%5C%5C%0Ay_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%20%5Cquad%20x%3D%5Cleft%5B%5Cbegin%7Barray%7D%7Bccccc%7D%0A1%20%26%20x_%7B11%7D%20%26%20x_%7B12%7D%20%26%20%5Cldots%20%26%20x_%7B1%20p%7D%20%5C%5C%0A1%20%26%20x_%7B21%7D%20%26%20x_%7B22%7D%20%26%20%5Cldots%20%26%20x_%7B2%20p%7D%20%5C%5C%0A%5Cvdots%20%26%20%5Cvdots%20%26%20%5Cvdots%20%26%20%26%20%5Cvdots%20%5C%5C%0A1%20%26%20x_%7Bn%201%7D%20%26%20x_%7Bn%202%7D%20%26%20%5Cldots%20%26%20x_%7Bn%20p%7D%0A%5Cend%7Barray%7D%5Cright%5D%20%5Cquad%20%5Cbeta%3D%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A%5Cbeta_%7B0%7D%20%5C%5C%0A%5Cbeta_%7B1%7D%20%5C%5C%0A%5Cvdots%20%5C%5C%0A%5Cbeta_%7Bp%7D%0A%5Cend%7Barray%7D%5Cright%5D%20%5Cquad%20x_%7Bi%7D%3D%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A1%20%5C%5C%0Ax_%7Bi%201%7D%20%5C%5C%0Ax_%7Bi%202%7D%20%5C%5C%0A%5Cvdots%20%5C%5C%0Ax_%7Bi%20p%7D%0A%5Cend%7Barray%7D%5Cright%5D%0A" alt="
+y=\left[\begin{array}{c}
+y_{1} \\
+y_{2} \\
+\vdots \\
+y_{n}
+\end{array}\right] \quad x=\left[\begin{array}{ccccc}
+1 &amp; x_{11} &amp; x_{12} &amp; \ldots &amp; x_{1 p} \\
+1 &amp; x_{21} &amp; x_{22} &amp; \ldots &amp; x_{2 p} \\
+\vdots &amp; \vdots &amp; \vdots &amp; &amp; \vdots \\
+1 &amp; x_{n 1} &amp; x_{n 2} &amp; \ldots &amp; x_{n p}
+\end{array}\right] \quad \beta=\left[\begin{array}{c}
+\beta_{0} \\
+\beta_{1} \\
+\vdots \\
+\beta_{p}
+\end{array}\right] \quad x_{i}=\left[\begin{array}{c}
+1 \\
+x_{i 1} \\
+x_{i 2} \\
+\vdots \\
+x_{i p}
+\end{array}\right]
 " />
 </p>
 
