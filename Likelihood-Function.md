@@ -1,30 +1,87 @@
 # Error and Accuracy
+The way we will end up estimating our parameters <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D" alt="\mathbf{w}" /> is by devising an "error function" and then minimizing the output of that function.Obviously, the minimum point <img src="https://tex.s2cms.ru/svg/(w%2C%20%5Cvarepsilon)" alt="(w, \varepsilon)" /> of an error function implies the lowest possible error <img src="https://tex.s2cms.ru/svg/%5Cvarepsilon" alt="\varepsilon" />, and hence the most optimal <img src="https://tex.s2cms.ru/svg/w" alt="w" /> that can be used for future predictions. 
 
-Because logistic regression predicts probabilities, rather than just classes, we can fit it using likelihood. For each training data-point, we have a vector of features, <img src="https://tex.s2cms.ru/svg/%5C(%5Cvec%7Bx%7D_%7Bi%7D%2C%5C)" alt="\vec{x}_{i}" /> and an observed class, <img src="https://tex.s2cms.ru/svg/%5C(y_%7Bi%7D%20.%5C)" alt="y_{i}" /> The probability of that class was either <img src="https://tex.s2cms.ru/svg/%5C(p%2C%5C)%20if%20%5C(y_%7Bi%7D%3D1%2C%5C)" alt="p if y_{i}=1" /> or <img src="https://tex.s2cms.ru/svg/%5C(1-p%2C%5C)" alt="1-p" /> if <img src="https://tex.s2cms.ru/svg/%5C(y_%7Bi%7D%3D0%20.%5C)" alt="y_{i}=0" /> The likelihood is then
+Alternatively, the function may describe accuracy, in which case we look for the maximum
+value. We will now derive the latter type of (accuracy) function using probability distributions.
+
+
+# Binomial Distribution
+
+The binomial distribution is a discrete probability distribution of exactly <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bk%7D" alt="\mathbf{k}" /> binary successes in <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bn%7D" alt="\mathbf{n}" /> independent trials, with each trial having a success probability of <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bp%7D" alt="\mathbf{p}" /> and hence failure probability of <img src="https://tex.s2cms.ru/svg/1-%5Cmathbf%7Bp%7D" alt="1-\mathbf{p}" />. The binomial distribution is then defined as
 
 <p align=center>
-<img src="https://tex.s2cms.ru/svg/%5C(L(%5Cvec%7Bw%7D%2C%20b)%3D%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%20p%5Cleft(%5Cvec%7Bx%7D_%7Bi%7D%5Cright)%5E%7By_%7Bi%7D%7D%5Cleft(1-p%5Cleft(%5Cvec%7Bx%7D_%7Bi%7D%5Cright)%5E%7B1-y_%7Bi%7D%7D%5Cright)" alt="\(L(\vec{w}, b)=\prod_{i=1}^{n} p\left(\vec{x}_{i}\right)^{y_{i}}\left(1-p\left(\vec{x}_{i}\right)^{1-y_{i}}\right)" />
+<img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BB%7D(%5Cmathbf%7Bn%7D%2C%20%5Cmathbf%7Bp%7D)%3D%5E%7B%5Cmathrm%7Bn%7D%7D%20%5Cmathbf%7BC%7D_%7B%5Cmathbf%7Br%7D%7D%20%5Cmathbf%7Bp%7D%5E%7B%5Cmathbf%7Bk%7D%7D(%5Cmathbf%7B1%7D-%5Cmathbf%7Bp%7D)%5E%7B%5Cmathbf%7Bn%7D-%5Cmathbf%7Bk%7D%7D" alt="\mathbf{B}(\mathbf{n}, \mathbf{p})=^{\mathrm{n}} \mathbf{C}_{\mathbf{r}} \mathbf{p}^{\mathbf{k}}(\mathbf{1}-\mathbf{p})^{\mathbf{n}-\mathbf{k}}" />
 </p>
 
-The simplified expression for the derivative of our log-likelihood function <img src="https://tex.s2cms.ru/svg/%5Cell(%5Cmathbf%7Bw%7D)" alt="\ell(\mathbf{w})" /> is presented in the final step.
-With this first order derivative in hand, we are now equipped to perform numerical maximization to find the
-most optimal values for w.
+* <img src="https://tex.s2cms.ru/svg/%5E%7B%5Cmathbf%7Bn%7D%7D%20%5Cmathbf%7BC%7D_%7B%5Cmathbf%7Br%7D%7D" alt="^{\mathbf{n}} \mathbf{C}_{\mathbf{r}}" />, computes the number of arrangements of the different trials. 
+* <img src="https://tex.s2cms.ru/svg/p%5E%7Bk%7D" alt="p^{k}" /> computes the probability of achieving the demanded <img src="https://tex.s2cms.ru/svg/k" alt="k" /> successes over all trials. 
+* <img src="https://tex.s2cms.ru/svg/(1%20-%20p)%5E%7Bn-k%7D" alt="(1 - p)^{n-k}" /> computes the probability of the rest of the trials being failures. 
 
+In this case, a trial corresponds to observing data point in our known dataset and predicting a probabilistic output for it based on its features. 
 
+We set the number of successful trials, <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bk%7D" alt="\mathbf{k}" />, to be the number of times when <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D" alt="\mathbf{y}=\mathbf{1}" /> (for example a tumor is malignant) and
+thus the number of failures, <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bn%7D-%5Cmathbf%7Bk%7D" alt="\mathbf{n}-\mathbf{k}" /> to the number of times when <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{y}=\mathbf{0}" /> (for example a tumor is benign).
 
-Bernoulli distribution:
+## Bernoulli Distribution
+
+**Unlike the binomial distribution, however, each of our trials has a separate probability of success, conditioned on our weights <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D" alt="\mathbf{w}" /> (which is constant throughout all trials) and input <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" /> (which changes). Therefore, we can treat them as separate individual trials- - known as Bernoulli trials- -which have two possible, mutually exclusive outcomes**: 
+
+* Success where <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D%3D1" alt="\mathbf{y}=1" /> 
+* Failure where <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{y}=\mathbf{0}" />
+
+With this, we only either have one success or zero successes. As mentioned before, with a Bernoulli trial, 
+
+* The probability of success <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" /> and failure <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B0%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{0} | \mathbf{x} ; \mathbf{w})" /> sum to 1. 
+* The probability of failure hence is also equivalent to <img src="https://tex.s2cms.ru/svg/1%20-%20%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="1 - \mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" />. 
+
+The outputs thus belong to a Bernoulli distribution, which has just one Bernoulli trial and is thus a special case of the binomial distribution where <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bn%7D%3D%5Cmathbf%7B1%7D" alt="\mathbf{n}=\mathbf{1}" /> in <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BB%7D(%5Cmathbf%7Bn%7D%2C%20%5Cmathbf%7Bp%7D)" alt="\mathbf{B}(\mathbf{n}, \mathbf{p})"/>. The number of successes <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bk%7D" alt="\mathbf{k}" /> is either 0 (a failure) or 1 (a success), <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bk%7D%20%5Cin%5C%7B0%2C1%5C%7D" alt="\mathbf{k} \in\{0,1\}" /> since <img src="https://tex.s2cms.ru/svg/%5E%7B1%7D%20%5Cmathbf%7BC%7D_%7B%5Cmathbf%7Bk%7D%2C%20%5Cmathbf%7Bk%7D%20%5Cin%5C%7B0%2C1%5C%7D%7D%3D%5Cmathbf%7B1%7D%2C" alt="^{1} \mathbf{C}_{\mathbf{k}, \mathbf{k} \in\{0,1\}}=\mathbf{1}," /> then:
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BB%7D(%5Cmathbf%7B1%7D%2C%20%5Cmathbf%7Bp%7D)%3D%5Cmathbf%7Bp%7D%5E%7B%5Cmathbf%7Bk%7D%7D(%5Cmathbf%7B1%7D-%5Cmathbf%7Bp%7D)%5E%7B%5Cmathbf%7B1%7D-%5Cmathbf%7Bk%7D%7D" alt="\mathbf{B}(\mathbf{1}, \mathbf{p})=\mathbf{p}^{\mathbf{k}}(\mathbf{1}-\mathbf{p})^{\mathbf{1}-\mathbf{k}}" />
+</p>
+
+* If <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bk%7D%3D%5Cmathbf%7B1%7D%2C" alt="\mathbf{k}=\mathbf{1}," /> then the outputted probability is <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bp%7D" alt="\mathbf{p}" /> since the second term gets raised to the
+power of 0. 
+* If <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bk%7D%3D%5Cmathbf%7B0%7D%2C" alt="\mathbf{k}=\mathbf{0}," /> the outputted probability is <img src="https://tex.s2cms.ru/svg/1-%5Cmathbf%7Bp%7D" alt="1-\mathbf{p}" />.
+
+**Note that in the case of our Bernoulli distribution the number of successes '<img src="https://tex.s2cms.ru/svg/%5Ctextbf%7Bk%7D" alt="\textbf{k}" />' is equal to the known outcome of each trial '<img src="https://tex.s2cms.ru/svg/%5Ctextbf%7By%7D" alt="\textbf{y}" />'**: 
+
 
 <p align=center>
 <img src="https://tex.s2cms.ru/svg/P(Y%3Dy)%3Dp%5E%7By%7D(1-p)%5E%7B1-y%7D%3D%5Cleft%5C%7B%5Cbegin%7Barray%7D%7Bll%7Dp%20%26%20%5Ctext%20%7B%20if%20%7D%20y%3D1%20%5C%5C%201-p%20%26%20%5Ctext%20%7B%20if%20%7D%20y%3D0%5Cend%7Barray%7D%5Cright." alt="P(Y=y)=p^{y}(1-p)^{1-y}=\left\{\begin{array}{ll}p &amp; \text { if } y=1 \\ 1-p &amp; \text { if } y=0\end{array}\right." />
 </p>
 
-Likelihood function:
+This is the probability mass function for the Bernoulli distribution; it is the probability that the tumor is malignant. The probability variable <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bp%7D" alt="\mathbf{p}" /> is the notation we came up for sigmoid-based prediction <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" /> and therefore <img src="https://tex.s2cms.ru/svg/1-p%3D%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B0%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="1-p=\mathbf{P}(\mathbf{y}=\mathbf{0} | \mathbf{x} ; \mathbf{w})" />. **This function can hence also be interpreted as an accuracy function when <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D" alt="\mathbf{y}=\mathbf{1}" /> and we predict with the probability <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)%3D%5Cmathbf%7B0%20.%206%7D" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})=\mathbf{0 . 6}" />, then the distribution function will return an accuracy of 0.6 (or error of 0.4). If <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{y}=\mathbf{0}" />, the function would return an accuracy of 0.4 (or error of 0.6)**.
+
+
+Now, the function highlighted above for each individual prediction (per feature vector <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" />) can be multiplied together to produce the joint probability of all these individual cases occurring together, of which there arem. Thus, we multiply all the individual accuracies together to create one composite accuracy over our entire
+dataset, and we want to maximize this. We can sub in <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bp%7D" alt="\mathbf{p}" /> for our formulated conditional probability notation (which is a placeholder for our sigmoid probability mass function) and call this the likelihood function: 
+
 <p align=center>
 <img src="https://tex.s2cms.ru/svg/%5Cbegin%7Barray%7D%7Bl%7D%0AL(w%20%7C%20y)%3D%5Cprod_%7Bi%3D1%7D%5E%7Bm%7D%20P%5Cleft(Y%3Dy_%7Bi%7D%5Cright)%20%5C%5C%20%5C%5C%0A%3D%5Cprod_%7Bi%3D1%7D%5E%7Bm%7D%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5E%7By_%7Bi%7D%7D%5Cleft(1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5Cright)%5E%7B1-y_%7Bi%7D%7D%0A%5Cend%7Barray%7D" alt="\begin{array}{l}
 L(w | y)=\prod_{i=1}^{m} P\left(Y=y_{i}\right) \\ \\
 =\prod_{i=1}^{m} P(y=1 | x ; w)_{i}^{y_{i}}\left(1-P(y=1 | x ; w)_{i}\right)^{1-y_{i}}
 \end{array}" />
 </p>
+
+The <img src="https://tex.s2cms.ru/svg/%5CPi" alt="\Pi" /> symbol is similar to summation with <img src="https://tex.s2cms.ru/svg/%5CSigma" alt="\Sigma" /> except it is a multiplication; it performs a product on all the
+terms inside it such that we can produce this joint probability. The reason we have each separate probability
+<img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bp%7D%24%20as%20%24%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)_%7Bi%7D" alt="\mathbf{p}$ as $\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})_{i}" /> with a subscript i outside is because each probability has a separate value for <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" />. 
+
+We will sub in the general notation for that <img src="https://tex.s2cms.ru/svg/x" alt="x" />, based on i, later on (it uses matrix <img src="https://tex.s2cms.ru/svg/X" alt="X" />) when we also sub in the actual
+sigmoid probability mass function. 
+
+The likelihood function is in a sense the opposite of our traditional probability prediction function sigmoid(<img src="https://tex.s2cms.ru/svg/w%5E%7BT%20%7Dx" alt="w^{T }x" />), because it is the probability that a given  <img src="https://tex.s2cms.ru/svg/w" alt="w" />  occurs given our
+outcomes <img src="https://tex.s2cms.ru/svg/y" alt="y" />, which is why our function is written as <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BL%7D(%5Cmathbf%7Bw%7D%20%7C%20%5Cmathbf%7By%7D)" alt="\mathbf{L}(\mathbf{w} | \mathbf{y})" />.  **A higher value for <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BL%7D(%5Cmathbf%7Bw%7D%20%7C%20%5Cmathbf%7By%7D)" alt="\mathbf{L}(\mathbf{w} | \mathbf{y})" /> implies that the given <img src="https://tex.s2cms.ru/svg/w" alt="w" /> is more likely to occur given the outcomes (and input data) and the accuracy is greater**.
+
+## Likelihood function
+
+Because logistic regression predicts probabilities, rather than just classes, we can fit it using likelihood. For each training data-point, we have a vector of features, <img src="https://tex.s2cms.ru/svg/%5C(%5Cvec%7Bx%7D_%7Bi%7D%2C%5C)" alt="\vec{x}_{i}" /> and an observed class, <img src="https://tex.s2cms.ru/svg/%5C(y_%7Bi%7D%20.%5C)" alt="y_{i}" /> The probability of that class was either <img src="https://tex.s2cms.ru/svg/%5C(p%2C%5C)%20if%20%5C(y_%7Bi%7D%3D1%2C%5C)" alt="p if y_{i}=1" /> or <img src="https://tex.s2cms.ru/svg/%5C(1-p%2C%5C)" alt="1-p" /> if <img src="https://tex.s2cms.ru/svg/%5C(y_%7Bi%7D%3D0%20.%5C)" alt="y_{i}=0" /> The likelihood is then:
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%5C(L(%5Cvec%7Bw%7D%2C%20b)%3D%5Cprod_%7Bi%3D1%7D%5E%7Bn%7D%20p%5Cleft(%5Cvec%7Bx%7D_%7Bi%7D%5Cright)%5E%7By_%7Bi%7D%7D%5Cleft(1-p%5Cleft(%5Cvec%7Bx%7D_%7Bi%7D%5Cright)%5E%7B1-y_%7Bi%7D%7D%5Cright)" alt="\(L(\vec{w}, b)=\prod_{i=1}^{n} p\left(\vec{x}_{i}\right)^{y_{i}}\left(1-p\left(\vec{x}_{i}\right)^{1-y_{i}}\right)" />
+</p>
+
 
 ## Optimization
 Our goal, now, is to maximize <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BL%7D(%5Cmathbf%7Bw%7D%20%7C%20%5Cmathbf%7By%7D)" alt="\mathbf{L}(\mathbf{w} | \mathbf{y})" /> to find the weights <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D" alt="\mathbf{w}" /> and hence probabilities <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" /> that makes
