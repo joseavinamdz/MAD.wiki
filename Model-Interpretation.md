@@ -85,6 +85,9 @@ when <img src="https://tex.s2cms.ru/svg/%5C(p%20%5Cgeq%200.5%5C)" alt="\(p \geq 
 classifier:**
 
 
+|![]()|
+|:--:| 
+| *Linear Classifier (www.pngitem.com)* |
 
 
 
