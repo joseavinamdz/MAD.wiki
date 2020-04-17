@@ -101,7 +101,8 @@ point" as we switch from a discrete classification of 0 to 1.
 Hyperplane          |  Regions
 :-------------------------:|:-------------------------:
 ![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-1.png)  |  ![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-2.png)
-|(Rohan Kapur, The beautiful math behind logistic regression).
+
+(Rohan Kapur, The beautiful math behind logistic regression).
 
 As shown below our separating function/decision boundary is a hyperplane of the equation <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{w}^{\mathrm{T}} \mathbf{x}=\mathbf{0}" /> as
 it discriminates between two different regions of classification. On the left hand side, where <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%7B%5Cmathrm%7Bx%7D%7D%3C%5Cmathbf%7B0%7D" alt="\mathbf{w}^{\mathrm{T}} {\mathrm{x}}&lt;\mathbf{0}" /> the
