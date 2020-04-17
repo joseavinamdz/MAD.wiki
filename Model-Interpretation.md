@@ -100,4 +100,4 @@ point" as we switch from a discrete classification of 0 to 1.
 
 Solarized dark             |  Solarized Ocean
 :-------------------------:|:-------------------------:
-![](https://...Dark.png)  |  ![](https://...Ocean.png)
+![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-1.png)  |  ![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-2.png)
