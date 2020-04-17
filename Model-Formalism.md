@@ -2,8 +2,8 @@
 The logistic regression model is widely used for modelling the probability of an event as a function of one or more predictors. For a single predictor X model stipulates that the log odds of “success” is:
 
 <p align=center>
-<img src="https://tex.s2cms.ru/svg/%0A%5Csigma(x)%20%5C%20%3D%20%5C%20%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%20%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7Dx%7D%7D%0A" alt="
-\sigma(x) \ = \ \frac{1}{1+e^{- \beta_{0} + \beta_{1}x}}
+<img src="https://tex.s2cms.ru/svg/p(x)%20%5C%20%3D%20%5C%20%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%20%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7Dx%7D%7D%0A" alt="
+p(x) \ = \ \frac{1}{1+e^{- \beta_{0} + \beta_{1}x}}
 " />
 </p>
 
@@ -135,6 +135,30 @@ x_{i p}
 " />
 </p>
 
+Now, we will use this term as input to the **probabilistic logistic function**:
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/p(%5Cbeta%5E%7BT%7D%20x)%20%5C%20%3D%20%5C%20%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%20%5Cbeta%5E%7BT%7D%20x%7D%7D" alt="p(\beta^{T} x) \ = \ \frac{1}{1+e^{- \beta^{T} x}}" />
+</p>
+
+If the weighted sum for a data point is at least 0 (remember the y-intercept for the logistic function is at
+<img src="https://tex.s2cms.ru/svg/%5Cmathrm%7BP%7D(%5Cmathrm%7Bx%7D%3D0.5))%2C" alt="\mathrm{P}(\mathrm{x}=0.5))," /> then we can predict the data point to have a class of 1 (and 0 otherwise). If the data is truly linearly separable, and our weights have been optimized, then our model should be able to make accurate
+predictions (or that <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D" alt="\mathbf{y}=\mathbf{1}" />). Thus, we can rewrite the function notation as a conditional probability like so:
+
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%0AP(y%3D1%20%7C%20x%20%3B%20%5Cbeta)%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%5Cbeta%5E%7BT%7D%20x%7D%7D%0A" alt="
+P(y=1 | x ; \beta)=\frac{1}{1+e^{-\beta^{T} x}}
+" />
+<p>
+
+Where <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D%20%3B%20%5Cbeta" alt="\mathbf{x} ; \beta" /> means " <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" /> parametrized by <img src="https://tex.s2cms.ru/svg/%5Cbeta" alt="\beta" /> ", because we apply weights <img src="https://tex.s2cms.ru/svg/%5Cbeta" alt="\beta" /> to vector <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" />. 
+
+The only pending issue right now is that the notion of a vertical shift in our linear combination does not exist. Though we can stretch the logistic function currently, we cannot shift it. 
+
+Ideally, we want a term <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B0%7D" alt="\beta_{0}" /> that can be learned independent of a feature. However, the matrix multiplication <img src="https://tex.s2cms.ru/svg/%5Cbeta%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D" alt="\beta^{\mathrm{T}} \mathbf{x}" /> does not allow us to add extra terms to <img src="https://tex.s2cms.ru/svg/%5Cbeta" alt="\beta" /> without
+ensuring that <img src="https://tex.s2cms.ru/svg/x" alt="x" /> increases in size. To achieve this, we will actually prefix <img src="https://tex.s2cms.ru/svg/x" alt="x" /> with the value 1 (in other words,
+prefix a column of ones to <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BX%7D" alt="\mathbf{X}" /> ) so that a new term in <img src="https://tex.s2cms.ru/svg/%5Cbeta" alt="\beta" /> is created which "acts" as a horizontal shift <img src="https://tex.s2cms.ru/svg/%5Cleft(%5Cbeta_%7B0%7D%20%5Ccdot%20%5Cmathbf%7Bx%7D_%7B0%7D%3D%5Cright." alt="\left(\beta_{0} \cdot \mathbf{x}_{0}=\right." />
+<img src="https://tex.s2cms.ru/svg/%5Cleft.1%20%5Cbeta_%7B0%7D%3D%5Cbeta_%7B0%7D%5Cright)%20." alt="\left.1 \beta_{0}=\beta_{0}\right) ." /> The new length of the vectors <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" /> and <img src="https://tex.s2cms.ru/svg/%5Cbeta" alt="\beta" /> would be <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bn%7D%2B%5Cmathbf%7B1%7D" alt="\mathbf{n}+\mathbf{1}" />.
 
 # Assumption of Logistic Regression Model
 
@@ -143,10 +167,12 @@ x_{i p}
 </p>
 
 <p align=center>
-<img src="https://tex.s2cms.ru/svg/1-p(x%3B%5Cbeta)%20%3D%20%5Cfrac%7B1%7D%7B1%20%2B%20%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20X%5Cright)%7D%20%3D%20%5Cfrac%7B1%7D%7B1%20%2B%20%5Cexp%20%5Cleft(%5Cbeta%5E%7BT%7DX%5Cright)%7D" alt="1-p(x;\beta) = \frac{1}{1 + \exp \left(\beta_{0}+\beta_{1} X\right)} = \frac{1}{1 + \exp \left(\beta^{T}X\right)}" />
+<img src="https://tex.s2cms.ru/svg/1-p(x%3B%5Cbeta)%20%3D%20%5Cfrac%7B1%7D%7B1%20%2B%20%5Cexp%20%5Cleft(%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20x%5Cright)%7D%20%3D%20%5Cfrac%7B1%7D%7B1%20%2B%20%5Cexp%20%5Cleft(%5Cbeta%5E%7BT%7DX%5Cright)%7D" alt="1-p(x;\beta) = \frac{1}{1 + \exp \left(\beta_{0}+\beta_{1} x\right)} = \frac{1}{1 + \exp \left(\beta^{T}X\right)}" />
 </p>
 
+<p align=center>
 where <img src="https://tex.s2cms.ru/svg/p(x)%20%5Cin%20%5Cleft%5B0%2C1%5Cright%5D" alt="p(x) \in \left[0,1\right]" /> and <img src="https://tex.s2cms.ru/svg/%5C%20x%20%5Cin%20%5CR" alt="\ x \in \R" />
+</p>
 
 <img src="https://tex.s2cms.ru/svg/p" alt="p" /> is the event probability. Depending on the sign of <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D" alt="\beta_{1}" />, <img src="https://tex.s2cms.ru/svg/p" alt="p" /> either increases or decreases with <img src="https://tex.s2cms.ru/svg/X" alt="X" /> and follows a “sigmoidal” trend. If <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D%20%3D%201" alt="\beta_{1} = 1" /> then <img src="https://tex.s2cms.ru/svg/p" alt="p" /> does not depend on <img src="https://tex.s2cms.ru/svg/X" alt="X" />.
 
