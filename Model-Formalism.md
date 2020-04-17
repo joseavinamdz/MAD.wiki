@@ -22,7 +22,7 @@ p(x) \ = \ \frac{1}{1+e^{- \beta_{0} + \beta_{1}x}}
 # Multinomial Logistic Regression
 
 <p>
-<img src="https://tex.s2cms.ru/svg/%0A%5Csigma(x)%20%5C%20%3D%20%5C%20%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%20%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7D%20x_%7B1%7D%20%2B%20%5C%20%5Cdots%20%5C%20%2B%20%5Cbeta_%7Bn%7D%20x_%7Bn%7D%20%20%20%7D%7D%0A" alt="
+<img src="https://tex.s2cms.ru/svg/p(x)%20%5C%20%3D%20%5C%20%5Cfrac%7B1%7D%7B1%2Be%5E%7B-%20%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7D%20x_%7B1%7D%20%2B%20%5C%20%5Cdots%20%5C%20%2B%20%5Cbeta_%7Bn%7D%20x_%7Bn%7D%20%20%20%7D%7D%0A" alt="
 \sigma(x) \ = \ \frac{1}{1+e^{- \beta_{0} + \beta_{1} x_{1} + \ \dots \ + \beta_{n} x_{n}   }}
 " />
 </p>
@@ -176,6 +176,9 @@ where <img src="https://tex.s2cms.ru/svg/p(x)%20%5Cin%20%5Cleft%5B0%2C1%5Cright%
 
 <img src="https://tex.s2cms.ru/svg/p" alt="p" /> is the event probability. Depending on the sign of <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D" alt="\beta_{1}" />, <img src="https://tex.s2cms.ru/svg/p" alt="p" /> either increases or decreases with <img src="https://tex.s2cms.ru/svg/X" alt="X" /> and follows a “sigmoidal” trend. If <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D%20%3D%201" alt="\beta_{1} = 1" /> then <img src="https://tex.s2cms.ru/svg/p" alt="p" /> does not depend on <img src="https://tex.s2cms.ru/svg/X" alt="X" />.
 
+<p align=center>
+<img src="https://tex.s2cms.ru/svg/%5Cln%20%5Cleft(%5Cfrac%7Bp_%7Bi%7D%7D%7B1-p_%7Bi%7D%7D%5Cright)%3Dx_%7Bi%7D%5E%7B%5Ctop%7D%20%5Cbeta%20%5CLeftrightarrow%20p_%7Bi%7D%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x_%7Bi%7D%5E%7BT%7D%20%5Cbeta%7D%7D" alt="\ln \left(\frac{p_{i}}{1-p_{i}}\right)=x_{i}^{\top} \beta \Leftrightarrow p_{i}=\frac{1}{1+e^{-x_{i}^{T} \beta}}" />
+</p>
 
 |![](https://github.com/joseavinamdz/MAD/blob/master/images/probability-logit.png)|
 |:--:| 
