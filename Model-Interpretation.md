@@ -98,6 +98,6 @@ classes. When <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm
 due to the sigmoid function's y-intercept as mentioned before. Thus, when <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{w}^{\mathrm{T}} \mathbf{x}=\mathbf{0}" /> we are at a "turning
 point" as we switch from a discrete classification of 0 to 1.
 
-|![]()|
-|:--:| 
-| *Decision Boundary()* |
+Solarized dark             |  Solarized Ocean
+:-------------------------:|:-------------------------:
+![](https://...Dark.png)  |  ![](https://...Ocean.png)
