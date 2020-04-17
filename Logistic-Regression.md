@@ -1,4 +1,4 @@
-# Definition
+# Intuition
 
 
 # Binomial Logistic Regression
