@@ -44,6 +44,24 @@ ln \left( \frac{p}{1-p} \right) \ = \
 </p>
 
 <p>
+As of now, the input <img src="https://tex.s2cms.ru/svg/x" alt="x" /> to our probability function is an **n-dimensional feature vector**, extracted from a single
+row in the matrix <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BX%7D" alt="\mathbf{X}" />. We need to represent this as a scalar value, however, that we can input to the
+probabilistic sigmoid function. On top of this, in modeling tasks, we need to modify some parameter that
+adjusts the function. For example, if we were to perform a linear regression modeling task, we would be
+finding optimal parameters <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B0%7D" alt="\beta_{0}" /> and <img src="https://tex.s2cms.ru/svg/%5Cbeta_%7B1%7D" alt="\beta_{1}" /> in the function <img src="https://tex.s2cms.ru/svg/%5Cmathrm%7Bf%7D(%5Cmathrm%7Bx%7D)%3D%5Cbeta_%7B0%7D%2B%5Cbeta_%7B1%7D%20%5Cmathrm%7Bx%7D" alt="\mathrm{f}(\mathrm{x})=\beta_{0}+\beta_{1} \mathrm{x}" /> The same can be said for our task; the
+probabilistic sigmoid function will not automatically fit our data- -instead it needs to be transformed to fit
+our data just like in a typical linear regression. 
+
+These transformations usually occur as a result of applying
+coefficients (or "weights") to our input variables, via a regression. Since we are trying to model the outcome of y given <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" /> (where <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7By%7D" alt="\mathbf{y}" /> is a function of <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bx%7D" alt="\mathbf{x}" /> ), we can use a linear combination of these weight parameters and our
+input feature values to achieve a scalar value (or overall "score") that, with optimal weights, can be used by
+the probability function to discriminate between a class of 0 and a class of 1. This will be elaborated in the
+next section. Thus, we will define a weight vector w where <img src="https://tex.s2cms.ru/svg/%5Cbeta%20%5Cin%20%5Cmathbb%7BR%7D%5E%7B%5Cmathrm%7Bn%7D%7D" alt="\beta \in \mathbb{R}^{\mathrm{n}}" /> Essentially, we will have a single weight
+value (coefficient) for each feature. Where <img src="https://tex.s2cms.ru/svg/%5Cbeta%5E%7BT%7D" alt="\beta^{T}" /> means to "transpose <img src="https://tex.s2cms.ru/svg/%5Cbeta" alt="\beta" /> " which is an operation where the rows and columns of a matrix/vector are
+switched around. The following equation makes this more clear:
+</p>
+
+<p>
 <img src="https://tex.s2cms.ru/svg/%0A%5Cbeta%5E%7BT%7DX%20%3D%20%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A%5Cbeta_%7B0%7D%20%5C%5C%0A%5Cbeta_%7B1%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Cbeta_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%5E%7BT%7D%20%5Ccdot%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A1%20%5C%5C%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%0A%5Cleft%5B%0A%5Cbeta_%7B0%7D%2C%20%5Cbeta_%7B1%7D%2C%20%20%5C%20%5Cbeta_%7B2%7D%2C%20%5C%20%5Cdots%20%5C%20%2C%20%5C%20%5Cbeta_%7Bn%7D%5Cright%5D%20%0A%5Ccdot%0A%5Cleft%5B%5Cbegin%7Barray%7D%7Bc%7D%0A1%5C%5C%0Ax_%7B1%7D%20%5C%5C%0Ax_%7B2%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0Ax_%7Bn%7D%0A%5Cend%7Barray%7D%5Cright%5D%3D%5Cbeta_%7B0%7D%20%2B%20%5Cbeta_%7B1%7D%20x_%7B1%7D%2B%20%5Cbeta_%7B2%7D%20x_%7B2%7D%2B%20%2C%5Cldots%2C%20%2B%20%5Cbeta_%7Bn%7D%20x_%7Bn%7D%20%5C%20%3D%20%20%5Cbeta_%7B0%7D%20%2B%20%5C%20%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%20%5Cbeta_%7Bi%7D%20x_%7Bi%7D%0A" alt="
 \beta^{T}X = \left[\begin{array}{c}
 \beta_{0} \\
@@ -74,6 +92,7 @@ x_{n}
 \end{array}\right]=\beta_{0} + \beta_{1} x_{1}+ \beta_{2} x_{2}+ ,\ldots, + \beta_{n} x_{n} \ =  \beta_{0} + \ \sum_{i=1}^{m} \beta_{i} x_{i}
 " />
 </p>
+
 
 <!--
 <p align=center>
