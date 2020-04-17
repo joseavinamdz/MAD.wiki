@@ -98,6 +98,16 @@ classes. When <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm
 due to the sigmoid function's y-intercept as mentioned before. Thus, when <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{w}^{\mathrm{T}} \mathbf{x}=\mathbf{0}" /> we are at a "turning
 point" as we switch from a discrete classification of 0 to 1.
 
-Solarized dark             |  Solarized Ocean
+Hyperplane          |  Regions
 :-------------------------:|:-------------------------:
 ![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-1.png)  |  ![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-2.png)
+
+As shown below our separating function/decision boundary is a hyperplane of the equation <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{w}^{\mathrm{T}} \mathbf{x}=\mathbf{0}" /> as
+it discriminates between two different regions of classification. On the left hand side, where <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%7B%5Cmathrm%7Bx%7D%7D%3C%5Cmathbf%7B0%7D" alt="\mathbf{w}^{\mathrm{T}} {\mathrm{x}}&lt;\mathbf{0}" /> the
+output of <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)%3C%5Cmathbf%7B0%20.%205%7D" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})&lt;\mathbf{0 . 5}" /> thus we predict benign or false. 
+
+At the line and to the right hand side of the line,
+we predict malignant or true. This also implies that the log-odds ratio must be at least 0 (where odds-ratio
+would be 1 ) for a classification of malignant, and negative for a classification of benign.
+If the weights <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D" alt="\mathbf{w}" /> are not optimal, then the separation would be inaccurate, and this could be seen visually in a 2 or 3 dimensional example. We need to "shape" it correctly to create a nice decision boundary. 
+
