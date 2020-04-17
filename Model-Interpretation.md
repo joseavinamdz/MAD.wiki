@@ -84,16 +84,20 @@ when <img src="https://tex.s2cms.ru/svg/%5C(p%20%5Cgeq%200.5%5C)" alt="\(p \geq 
 <img src="https://tex.s2cms.ru/svg/%5C(b%2B%5Cvec%7Bx%7D%20%5Ccdot%20%5Cvec%7Bw%7D%5C)" alt="\(b+\vec{x} \cdot \vec{w}\)" /> is non-negative, and 0 otherwise. So logistic regression gives us a linear
 classifier:**
 
-
-|![]()|
+|![](https://github.com/joseavinamdz/MAD/blob/master/images/Linear%20Classifier.png)|
 |:--:| 
-| *Linear Classifier (www.pngitem.com)* |
-
-
+| *Linear Classifier (ML, Emily Fox, University of Washington)* |
 
 ## Weights Interpretation
 Now, the interpretation of using weights is that each feature will have a different importance. If, based on the data patterns/correlations, it is found that the feature of a patient's height (for example) has no bearing on or correlation with the malignancy of a tumor, then the optimal weight for that feature would be zero. The magnitude of a weight hence indicates the importance of the feature it corresponds to, since it will contribute greatly to the weighted sum and override the other contributions to lead to a logistic output closer to 1 , increasing the log-odds ratio greatly. If an optimal weight for a feature is very large but negative, then we can assume the presence of said feature strongly indicates that the outcome is unlikely because it "pulls" the weighted sum closer to negative infinity and thus the predicted outcome passed through the sigmoid function to zero. An example would be if we were predicting the probability of a rainy day and one of our features was the amount of sunlight-the optimal weight for that would be highly negative.
 
 ## Decision Boundary
 
+Now, let's talk about the **decision boundary**. The decision boundary is a function that separates the two
+classes. When <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D%3D%5Cmathbf%7B0%7D%2C" alt="\mathbf{w}^{\mathrm{T}} \mathbf{x}=\mathbf{0}," /> then <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)%3D0.5" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})=0.5" />
+due to the sigmoid function's y-intercept as mentioned before. Thus, when <img src="https://tex.s2cms.ru/svg/%5Cmathbf%7Bw%7D%5E%7B%5Cmathrm%7BT%7D%7D%20%5Cmathbf%7Bx%7D%3D%5Cmathbf%7B0%7D" alt="\mathbf{w}^{\mathrm{T}} \mathbf{x}=\mathbf{0}" /> we are at a "turning
+point" as we switch from a discrete classification of 0 to 1.
 
+|![]()|
+|:--:| 
+| *Decision Boundary()* |
