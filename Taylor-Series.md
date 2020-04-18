@@ -112,6 +112,7 @@ f(x)=\sum_{j=0}^{\infty} \frac{f^{(j)}(c)}{j !}(x-c)^{j}
 <img src="https://tex.s2cms.ru/svg/%0Ae%5Ex%0A" alt="e^x " /> | 
 :-------------------------:|
 ![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries.png)    
+https://www.youtube.com/watch?v=eX1hvWxmJVE |
 
 <img src="https://tex.s2cms.ru/svg/%0A%5Cfrac%7Bdy%7D%7Bdx%7D%0A" alt="\frac{dy}{dx}" /> |
 :-------------------------:|
