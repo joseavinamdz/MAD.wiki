@@ -107,11 +107,27 @@ f(x)=\sum_{j=0}^{\infty} \frac{f^{(j)}(c)}{j !}(x-c)^{j}
 
 # Example
 
-Hyperplane          |  Regions
-:-------------------------:|:-------------------------:
-![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-1.png)  |  ![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-2.png)
+   
+
+<img src="https://tex.s2cms.ru/svg/%0Ae%5Ex%0A" alt="e^x " /> | 
+:-------------------------:|
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries.png)  |  
 
 
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-1.png)   | 
+:-------------------------:|
+
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-2.png) |
+:-------------------------:| 
+
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-3.png) |
+:-------------------------:| 
+
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-4.png) |
+:-------------------------:| 
+
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-5.png) |
+:-------------------------:| 
 
 ## References
 https://medium.com/@andrew.chamberlain/an-easy-way-to-remember-the-taylor-series-expansion-a7c3f9101063
