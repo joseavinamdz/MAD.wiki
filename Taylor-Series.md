@@ -104,3 +104,6 @@ The final step is to write this infinite series in closed form. This is the last
 f(x)=\sum_{j=0}^{\infty} \frac{f^{(j)}(c)}{j !}(x-c)^{j}
 " />
 </p>
+
+# References
+https://medium.com/@andrew.chamberlain/an-easy-way-to-remember-the-taylor-series-expansion-a7c3f9101063
