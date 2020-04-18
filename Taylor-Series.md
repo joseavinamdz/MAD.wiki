@@ -64,13 +64,13 @@ Clearly we’re seeing a pattern already. We’ll use that in a minute. Now that
 Now we have a set of simple equations we can solve for <img src="https://tex.s2cms.ru/svg/a_1%2C%20a_2%2C%20%E2%80%A6" alt="a_1, a_2, …" /> Simply divide both sides by <img src="https://tex.s2cms.ru/svg/n!" alt="n!" />. That gives us the following:
 
 <p align=center>
-<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%26a_%7B0%7D%3D%5Cfrac%7Bf(c)%7D%7B0%20!%7D%5C%5C%0A%26a_%7B1%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%7D(c)%7D%7B1%20!%7D%5C%5C%0A%26a_%7B2%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%20%5Cprime%7D(c)%7D%7B2%20!%7D%5C%5C%0A%26a_%7B3%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%20%5Cprime%20%5Cprime%7D(c)%7D%7B3%20!%7D%5C%5C%0A%26a_%7B4%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%20%5Cprime%20%5Cprime%7D(c)%7D%7B4%20!%7D%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%0A%5Cend%7Baligned%7D%0A" alt="
+<img src="https://tex.s2cms.ru/svg/%0A%5Cbegin%7Baligned%7D%0A%26a_%7B0%7D%3D%5Cfrac%7Bf(c)%7D%7B0%20!%7D%5C%5C%20%5C%5C%0A%26a_%7B1%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%7D(c)%7D%7B1%20!%7D%5C%5C%20%5C%5C%0A%26a_%7B2%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%20%5Cprime%7D(c)%7D%7B2%20!%7D%5C%5C%20%5C%5C%0A%26a_%7B3%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%20%5Cprime%20%5Cprime%7D(c)%7D%7B3%20!%7D%5C%5C%20%5C%5C%0A%26a_%7B4%7D%3D%5Cfrac%7Bf%5E%7B%5Cprime%20%5Cprime%20%5Cprime%7D(c)%7D%7B4%20!%7D%20%5C%5C%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%5C%5C%0A%5Ccdot%20%0A%5Cend%7Baligned%7D%0A" alt="
 \begin{aligned}
-&amp;a_{0}=\frac{f(c)}{0 !}\\
-&amp;a_{1}=\frac{f^{\prime}(c)}{1 !}\\
-&amp;a_{2}=\frac{f^{\prime \prime}(c)}{2 !}\\
-&amp;a_{3}=\frac{f^{\prime \prime \prime}(c)}{3 !}\\
-&amp;a_{4}=\frac{f^{\prime \prime \prime}(c)}{4 !} \\
+&amp;a_{0}=\frac{f(c)}{0 !}\\ \\
+&amp;a_{1}=\frac{f^{\prime}(c)}{1 !}\\ \\
+&amp;a_{2}=\frac{f^{\prime \prime}(c)}{2 !}\\ \\
+&amp;a_{3}=\frac{f^{\prime \prime \prime}(c)}{3 !}\\ \\
+&amp;a_{4}=\frac{f^{\prime \prime \prime}(c)}{4 !} \\ \\
 \cdot \\
 \cdot \\
 \cdot 
