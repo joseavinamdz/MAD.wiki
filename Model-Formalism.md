@@ -180,7 +180,7 @@ where <img src="https://tex.s2cms.ru/svg/p(x)%20%5Cin%20%5Cleft%5B0%2C1%5Cright%
 <img src="https://tex.s2cms.ru/svg/%5Cln%20%5Cleft(%5Cfrac%7Bp_%7Bi%7D%7D%7B1-p_%7Bi%7D%7D%5Cright)%3Dx_%7Bi%7D%5E%7B%5Ctop%7D%20%5Cbeta%20%5CLeftrightarrow%20p_%7Bi%7D%3D%5Cfrac%7B1%7D%7B1%2Be%5E%7B-x_%7Bi%7D%5E%7BT%7D%20%5Cbeta%7D%7D" alt="\ln \left(\frac{p_{i}}{1-p_{i}}\right)=x_{i}^{\top} \beta \Leftrightarrow p_{i}=\frac{1}{1+e^{-x_{i}^{T} \beta}}" />
 </p>
 
-|![](https://github.com/joseavinamdz/MAD/blob/master/images/logit-function)|
+|![](https://github.com/joseavinamdz/MAD/blob/master/images/logit-function.png)|
 |:--:| 
 | *Logit Function* (https://www.analyticsvidhya.com/blog/2015/10/basics-logistic-regression/)|
 ***
