@@ -104,5 +104,14 @@ f(x)=\sum_{j=0}^{\infty} \frac{f^{(j)}(c)}{j !}(x-c)^{j}
 " />
 </p>
 
-# References
+
+# Example
+
+Hyperplane          |  Regions
+:-------------------------:|:-------------------------:
+![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-1.png)  |  ![](https://github.com/joseavinamdz/MAD/blob/master/images/decision-boundary-2.png)
+
+
+
+## References
 https://medium.com/@andrew.chamberlain/an-easy-way-to-remember-the-taylor-series-expansion-a7c3f9101063
