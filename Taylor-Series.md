@@ -111,23 +111,27 @@ f(x)=\sum_{j=0}^{\infty} \frac{f^{(j)}(c)}{j !}(x-c)^{j}
 
 <img src="https://tex.s2cms.ru/svg/%0Ae%5Ex%0A" alt="e^x " /> | 
 :-------------------------:|
-![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries.png)  |  
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries.png)    
 
-
-![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-1.png)   | 
+<img src="https://tex.s2cms.ru/svg/%0A%5Cfrac%7Bdy%7D%7Bdx%7D%0A" alt="\frac{dy}{dx}" /> |
 :-------------------------:|
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-1.png)   
 
-![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-2.png) |
+<img src="https://tex.s2cms.ru/svg/%0A%5Cfrac%7Bd%5E2y%7D%7Bdx%5E2%7D%0A" alt="\frac{d^2y}{dx^2}" />  |
 :-------------------------:| 
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-2.png) 
 
-![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-3.png) |
+<img src="https://tex.s2cms.ru/svg/%0A%5Cfrac%7Bd%5E3y%7D%7Bdx%5E3%7D%0A" alt="\frac{d^3y}{dx^3}" /> |
 :-------------------------:| 
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-3.png) 
 
-![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-4.png) |
+<img src="https://tex.s2cms.ru/svg/%0A%5Cfrac%7Bd%5E4y%7D%7Bdx%5E4%7D%0A" alt=" \frac{d^4y}{dx^4}" /> |
 :-------------------------:| 
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-4.png) 
 
-![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-5.png) |
+<img src="https://tex.s2cms.ru/svg/%0A%5Cfrac%7Bd%5Eny%7D%7Bdx%5En%7D%0A" alt="\frac{d^ny}{dx^n}" /> |
 :-------------------------:| 
+![](https://github.com/joseavinamdz/MAD/blob/master/images/Tseries-5.png) 
 
 ## References
 https://medium.com/@andrew.chamberlain/an-easy-way-to-remember-the-taylor-series-expansion-a7c3f9101063
