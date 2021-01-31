@@ -22,8 +22,7 @@ f(x)=\sum_{j=0}^{\infty} a_{j}(x-c)^{j}
 </p>
 
 
-The goal here is to find a clever way to find the coefficients $$a_{0}, a_{1}, …$$ in that equation, given some function f and an initial value of c. Here is the logic for doing that. Polynomials are smooth, so that guarantees they’re differentiable. That is, we can calculate the first, second, third and so on derivatives of them.
-
+The goal here is to find a clever way to find the coefficients <img src="https://i.upmath.me/svg/a_%7B0%7D%2C%20a_%7B1%7D%2C%20%E2%80%A6" alt="a_{0}, a_{1}, …" /> in that equation, given some function f and an initial value of c. Here is the logic for doing that. Polynomials are smooth, so that guarantees they’re differentiable. That is, we can calculate the first, second, third and so on derivatives of them.
 So starting with our polynomial above, let’s take the first few derivatives of it, like this:
 
 
