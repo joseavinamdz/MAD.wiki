@@ -13,7 +13,7 @@ f(x)=a_{0}+a_{1}(x-c)+a_{2}(x-c)^{2}+a_{3}(x-c)^{3}+\ldots
 " />
 </p>
 
-Where <img src="https://tex.s2cms.ru/svg/a%7B0%7D%2C%20a_%7B1%7D%2C%5Cldots" alt="a_{0}, a_{1},\ldots" /> are coefficients on each polynomial term, and c is a constant that represents where along the <img src="https://tex.s2cms.ru/svg/x-axis" alt="x-axis" /> we want to start our approximation (if we don’t care where we start, just let c = 0, which is technically known as a Maclaurin rather than a Taylor). This series — known as a “power series” — can be written in closed form as the following:
+Where <img src="https://tex.s2cms.ru/svg/a_%7B0%7D%2C%20a_%7B1%7D%2C%5Cldots" alt="a_{0}, a_{1},\ldots" /> are coefficients on each polynomial term, and c is a constant that represents where along the <img src="https://tex.s2cms.ru/svg/x-axis" alt="x-axis" /> we want to start our approximation (if we don’t care where we start, just let c = 0, which is technically known as a Maclaurin rather than a Taylor). This series — known as a “power series” — can be written in closed form as the following:
 
 <p align=center>
 <img src="https://tex.s2cms.ru/svg/%0Af(x)%3D%5Csum_%7Bj%3D0%7D%5E%7B%5Cinfty%7D%20a_%7Bj%7D(x-c)%5E%7Bj%7D%0A" alt="
