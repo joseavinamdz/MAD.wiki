@@ -197,7 +197,7 @@ Definition from [Wikipedia](https://en.wikipedia.org/wiki/Markdown):
 
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%5Cleft(y_%7Bi%7D%20%5Cfrac%7B1%7D%7BP(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D-%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cfrac%7B1%7D%7B1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D%5Cright)%5Cright%5D" alt="=\sum_{i=1}^{m}\left[\frac{\partial}{\partial w} P(y=1 | x ; w)_{i}\left(y_{i} \frac{1}{P(y=1 | x ; w)_{i}}-\left(1-y_{i}\right) \frac{1}{1-P(y=1 | x ; w)_{i}}\right)\right]" />
 
-Multiply by precomputed derivative of $\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w}),$ as well as derivative of input (chain rule)
+Multiply by precomputed derivative of <img align="center" src="https://i.upmath.me/svg/%5Cmathbf%7BP%7D(%5Cmathbf%7By%7D%3D%5Cmathbf%7B1%7D%20%7C%20%5Cmathbf%7Bx%7D%20%3B%20%5Cmathbf%7Bw%7D)" alt="\mathbf{P}(\mathbf{y}=\mathbf{1} | \mathbf{x} ; \mathbf{w})" />, as well as derivative of input (chain rule)
 
 <img src="https://tex.s2cms.ru/svg/%3D%5Csum_%7Bi%3D1%7D%5E%7Bm%7D%5Cleft%5B%5Cfrac%7B%5Cpartial%7D%7B%5Cpartial%20w%7D%5Cleft(w%5E%7BT%7D%20X_%7Bi%7D%5Cright)%20%5Ccdot%5Cleft(y_%7Bi%7D%20%5Cfrac%7B1%7D%7BP(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D-%5Cleft(1-y_%7Bi%7D%5Cright)%20%5Cfrac%7B1%7D%7B1-P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D%7D%5Cright)%20%5Ccdot%20P(y%3D1%20%7C%20x%20%3B%20w)_%7Bi%7D(1-P(y%3D1%20%7C%20x%20%3B%20w))%5Cright%5D" alt="=\sum_{i=1}^{m}\left[\frac{\partial}{\partial w}\left(w^{T} X_{i}\right) \cdot\left(y_{i} \frac{1}{P(y=1 | x ; w)_{i}}-\left(1-y_{i}\right) \frac{1}{1-P(y=1 | x ; w)_{i}}\right) \cdot P(y=1 | x ; w)_{i}(1-P(y=1 | x ; w))\right]" />
 
